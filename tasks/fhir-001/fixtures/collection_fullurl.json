@@ -1,0 +1,119 @@
+{
+  "resourceType": "Bundle",
+  "id": "syn-bundle-001",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Patient/pat-5004",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-5004",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/synthetic-mrn",
+            "value": "MRN-5004"
+          }
+        ],
+        "name": [
+          {
+            "given": [
+              "Li"
+            ],
+            "family": "Chen"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1988-07-23",
+        "extension": [
+          {
+            "url": "http://example.org/fhir/synthetic-facility",
+            "valueString": "fac-alpha"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-x",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-x",
+        "status": "final",
+        "subject": {
+          "reference": "http://example.org/fhir/Patient/pat-5004"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-GLU",
+              "display": "Glucose in serum"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-01-15T08:30:00Z",
+        "valueQuantity": {
+          "value": 4.8,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-y",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-y",
+        "status": "final",
+        "subject": {
+          "reference": "http://example.org/fhir/Patient/pat-5004"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-HGB",
+              "display": "Hemoglobin in blood"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-01-15T08:30:00Z",
+        "valueQuantity": {
+          "value": 15.6,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DiagnosticReport/rep-5004",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "rep-5004",
+        "status": "final",
+        "subject": {
+          "reference": "http://example.org/fhir/Patient/pat-5004"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-PANEL",
+              "display": "Synthetic metabolic panel"
+            }
+          ]
+        },
+        "issued": "2026-01-15T09:00:00Z",
+        "result": [
+          {
+            "reference": "http://example.org/fhir/Observation/obs-x"
+          },
+          {
+            "reference": "http://example.org/fhir/Observation/obs-y"
+          }
+        ]
+      }
+    }
+  ]
+}

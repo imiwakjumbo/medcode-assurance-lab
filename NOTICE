@@ -1,0 +1,39 @@
+MedCode Assurance Lab
+Copyright 2026 Imiwak Jumbo
+
+LICENSE STATUS (read with docs/licenses-and-provenance.md)
+---------------------------------------------------------
+The LICENSE file in this repository is the Apache License 2.0, applied as a PROPOSED
+license for the application and platform test code. Final license decisions for
+software, test code, fixtures, reference solutions, documentation and brand are made
+separately by the project owner and were pending at the time of this revision. No
+distribution has occurred under it. License suggestions are not legal clearance.
+
+Components and their separate status
+------------------------------------
+* medcode/ (application code), tests/ (platform tests), tools/  -> Apache-2.0 (proposed)
+* dashboard/ (Next.js application code)                          -> Apache-2.0 (proposed)
+* tasks/*/baseline (benchmark baseline code)                     -> Apache-2.0 (proposed); executable test code
+* tasks/*/fixtures (synthetic FHIR-style records)                -> CC BY 4.0 (proposed); all records invented,
+                                                                    no real patient data, no LOINC/SNOMED content
+* docs/, README.md                                               -> CC BY 4.0 (proposed)
+* docs/assets/medcode-assurance-lab-banner.png, project name     -> brand assets; ALL RIGHTS RESERVED; not
+                                                                    covered by the code or data licenses; trademark
+                                                                    status unverified
+* Oracle packs, reference solutions, negative controls           -> protected; never in this repository;
+                                                                    distribution decided by the operator
+* rights/inventory.json                                          -> the authoritative rights inventory
+
+Third-party software used under its own license
+-----------------------------------------------
+FastAPI, Pydantic, Starlette, Uvicorn, psycopg, httpx, pytest, anyio (Python);
+Next.js, React, Tailwind CSS, Jest, Playwright, TypeScript (Node.js).
+Exact versions are pinned in pyproject.toml, requirements.lock.txt and dashboard/package-lock.json.
+Their license texts are retained in the respective packages.
+
+Standards referenced by link only (no copied content)
+------------------------------------------------------
+HL7 FHIR R4 (4.0.1), NIST AI RMF 1.0, NIST SP 800-190, OWASP LLM Top 10,
+Docker Engine security documentation, OpenAPI Specification, RFC 9457.
+
+No MedLattice-derived code, data or documentation is included.

@@ -1,0 +1,464 @@
+[
+  {
+    "resourceType": "Observation",
+    "id": "obs-5005-reimport",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-3003"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-K",
+          "display": "Potassium in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-12T08:00:00Z",
+    "valueQuantity": {
+      "value": 4.1,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5005"
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-5001",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-1001"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-GLU",
+          "display": "Glucose in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-10T07:00:00Z",
+    "valueQuantity": {
+      "value": 5.3,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5001"
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-5002",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-1001"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-GLU",
+          "display": "Glucose in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-10T07:00:00Z",
+    "valueQuantity": {
+      "value": 5.4,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5002"
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-5003",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-1001"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-CREA",
+          "display": "Creatinine in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-10T07:00:00Z",
+    "valueQuantity": {
+      "value": 78.0,
+      "unit": "umol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "umol/L"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5003"
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-anon-1",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-2002"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-GLU",
+          "display": "Glucose in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-11T09:15:00Z",
+    "valueQuantity": {
+      "value": 4.9,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    }
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-anon-2",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-2002"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-GLU",
+          "display": "Glucose in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-11T09:15:00Z",
+    "valueQuantity": {
+      "value": 5.0,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    }
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-5005",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-3003"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-K",
+          "display": "Potassium in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-12T08:00:00Z",
+    "valueQuantity": {
+      "value": 4.1,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5005"
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-5006",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-3003"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-CA",
+          "display": "Calcium in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-12T08:00:00Z",
+    "valueQuantity": {
+      "value": 2.3,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5006"
+      }
+    ]
+  },
+  {
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5006"
+      }
+    ],
+    "valueQuantity": {
+      "value": 2.3,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "effectiveDateTime": "2026-02-12T08:00:00Z",
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-CA",
+          "display": "Calcium in serum"
+        }
+      ]
+    },
+    "subject": {
+      "reference": "Patient/pat-3003"
+    },
+    "status": "final",
+    "id": "obs-5006-reimport",
+    "resourceType": "Observation"
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-5004",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-1001"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-HGB",
+          "display": "Hemoglobin in blood"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-10T07:05:00Z",
+    "valueQuantity": {
+      "value": 13.9,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5004"
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-anon-3",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-2002"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-HGB",
+          "display": "Hemoglobin in blood"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-11T10:00:00Z",
+    "valueQuantity": {
+      "value": 12.1,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+    }
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-5007",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-3003"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-NA",
+          "display": "Sodium in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-12T08:00:00Z",
+    "valueQuantity": {
+      "value": 139.0,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5007"
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-5007-corrected",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-3003"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-NA",
+          "display": "Sodium in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-12T08:30:00Z",
+    "valueQuantity": {
+      "value": 139.0,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5007"
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-5008",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-1001"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-GLU",
+          "display": "Glucose in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-10T07:00:00Z",
+    "valueQuantity": {
+      "value": 5.3,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-5008"
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-9001-reimport",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-1001"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-HGB",
+          "display": "Hemoglobin in blood"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-03T07:05:00Z",
+    "valueQuantity": {
+      "value": 13.5,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-9001"
+      }
+    ]
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-9004-reimport",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-3003"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-K",
+          "display": "Potassium in serum"
+        }
+      ]
+    },
+    "effectiveDateTime": "2026-02-05T08:00:00Z",
+    "valueQuantity": {
+      "value": 4.0,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-obs-id",
+        "value": "OBS-9004"
+      }
+    ]
+  }
+]

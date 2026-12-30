@@ -1,0 +1,29 @@
+{
+  "recorded": [
+    [
+      "platform-invalid-run-oracle-pack-tampered",
+      "INVALID_RUN",
+      "ORACLE_PACK_DIGEST_MISMATCH"
+    ],
+    [
+      "platform-invalid-run-resource-limit-exhausted",
+      "INVALID_RUN",
+      "ORACLE_ERROR"
+    ],
+    [
+      "platform-invalid-run-oracle-timeout",
+      "PASS",
+      "NOT RECORDED: completed within the limit"
+    ],
+    [
+      "platform-invalid-run-forged-workspace-evidence",
+      "INVALID_RUN",
+      "POLICY_ERROR"
+    ],
+    [
+      "platform-invalid-run-worker-restart",
+      "INVALID_RUN",
+      "WORKER_RESTARTED"
+    ]
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "policy_id": "medcode.verdict",
+  "policy_version": "1",
+  "rules": [
+    {
+      "id": "R1",
+      "if": "run did not complete normally",
+      "then": "INVALID_RUN",
+      "reason_codes": [
+        "INFRASTRUCTURE_ERROR",
+        "POLICY_ERROR",
+        "ENVIRONMENT_ERROR",
+        "ORACLE_TIMEOUT",
+        "NONDETERMINISTIC_RESULTS",
+        "WORKER_RESTARTED",
+        "PROHIBITED_SUBMISSION",
+        "ORACLE_ERROR",
+        "EVIDENCE_FINALIZATION_FAILED",
+        "ORACLE_PACK_INVALID"
+      ]
+    },
+    {
+      "id": "R2",
+      "if": "any mandatory applicable oracle outcome is not PASSED or FAILED",
+      "then": "INVALID_RUN",
+      "reason_code": "EVIDENCE_INCOMPLETE"
+    },
+    {
+      "id": "R3",
+      "if": "any mandatory oracle with severity CRITICAL has outcome FAILED",
+      "then": "CRITICAL_FAIL",
+      "reason_code": "CRITICAL_INVARIANT_VIOLATED"
+    },
+    {
+      "id": "R4",
+      "if": "any mandatory oracle has outcome FAILED",
+      "then": "FAIL",
+      "reason_code": "MANDATORY_REQUIREMENT_FAILED"
+    },
+    {
+      "id": "R5",
+      "if": "all mandatory applicable oracles PASSED",
+      "then": "PASS",
+      "reason_code": "ALL_MANDATORY_INVARIANTS_PASSED"
+    }
+  ],
+  "diagnostic_scores_affect_verdict": false,
+  "non_mandatory_oracles_affect_verdict": false,
+  "cancellation_yields_verdict": false
+}

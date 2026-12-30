@@ -1,0 +1,122 @@
+[
+  {
+    "resourceType": "Observation",
+    "id": "obs-0001-hgb",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-0001"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-HGB",
+          "display": "Hemoglobin in blood"
+        }
+      ]
+    },
+    "valueQuantity": {
+      "value": 15.2,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+    },
+    "effectiveDateTime": "2026-01-15T08:30:00Z"
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-0002-crea",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-0002"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-CREA",
+          "display": "Creatinine in serum"
+        }
+      ]
+    },
+    "valueQuantity": {
+      "value": 0.9,
+      "unit": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "mg/dL"
+    },
+    "effectiveDateTime": "2026-01-15T08:30:00Z"
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-9002-hgb",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-9002"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-HGB",
+          "display": "Hemoglobin in blood"
+        }
+      ]
+    },
+    "valueQuantity": {
+      "value": 11.8,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+    },
+    "effectiveDateTime": "2026-01-15T08:30:00Z"
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-0004-hgb",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-0004"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-HGB",
+          "display": "Hemoglobin in blood"
+        }
+      ]
+    },
+    "valueQuantity": {
+      "value": 13.9,
+      "unit": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "code": "g/dL"
+    },
+    "effectiveDateTime": "2026-01-15T08:30:00Z"
+  },
+  {
+    "resourceType": "Observation",
+    "id": "obs-0005-gluc",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/pat-0005"
+    },
+    "code": {
+      "coding": [
+        {
+          "system": "http://example.org/fhir/synthetic-lab-codes",
+          "code": "SYN-GLU",
+          "display": "Glucose in serum"
+        }
+      ]
+    },
+    "valueQuantity": {
+      "value": 5.3,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+    },
+    "effectiveDateTime": "2026-01-15T08:30:00Z"
+  }
+]

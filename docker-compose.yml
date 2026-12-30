@@ -1,0 +1,94 @@
+# MedCode Assurance Lab - self-hosted deployment (Docker Engine + Compose v2).
+#
+# SECURITY POSTURE (single host):
+#   * No Docker socket is mounted anywhere; the public API never talks to the daemon.
+#   * Services run as non-root, drop ALL capabilities, forbid privilege escalation, use a
+#     read-only root filesystem with explicit tmpfs, and have CPU/memory/PID limits.
+#   * The API and dashboard bind to 127.0.0.1 on the host (loopback only).
+#   * Protected oracle packs and trusted samples are mounted READ-ONLY from ./protected
+#     (distributed separately; never inside this repository).
+#   * Docker packaging is NOT proof of hostile-code containment. This release executes only
+#     project-supplied, hash-verified trusted samples. See docs/installation.md.
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medcode
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: medcode
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medcode -d medcode"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [backend]
+    mem_limit: 1g
+    pids_limit: 200
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, FOWNER, DAC_READ_SEARCH]
+    security_opt: [no-new-privileges:true]
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MEDCODE_DATABASE_URL: postgresql://medcode:${POSTGRES_PASSWORD}@db:5432/medcode
+      MEDCODE_PROTECTED_DIR: /protected
+      MEDCODE_API_HOST: 0.0.0.0
+      MEDCODE_WORKER_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - medcode-data:/var/lib/medcode
+      - ./protected:/protected:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend]
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 400
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ulimits:
+      nofile: { soft: 4096, hard: 8192 }
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MEDCODE_API_URL: http://api:8080
+    ports:
+      - "127.0.0.1:3000:3000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [backend]
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 200
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+volumes:
+  pgdata:
+  medcode-data:
+
+networks:
+  backend:
+    driver: bridge

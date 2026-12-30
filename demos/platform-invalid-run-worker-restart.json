@@ -1,0 +1,152 @@
+{
+  "demo_schema_version": "1.0",
+  "demo_id": "platform-invalid-run-worker-restart",
+  "label": "RECORDED REPLAY",
+  "classification": "PUBLIC",
+  "recorded_at": "2026-12-30T10:08:45.196728+00:00",
+  "source_run_id": "run_demo_restart_652f46308192",
+  "sanitized": true,
+  "sanitization": {
+    "artifact_content_included": false,
+    "patch_content_included": false,
+    "oracle_source_included": false,
+    "held_out_material_included": false
+  },
+  "notes": "The service was restarted while the run was RUNNING. Startup recovery terminated it and recorded INVALID_RUN (WORKER_RESTARTED): incomplete evidence can never produce PASS. Executed through the real recovery path.",
+  "task": {
+    "task_id": "cdi-001",
+    "task_version": "1.0.0",
+    "category": "CLINICAL_DATA_INTEGRITY",
+    "title": "Platform negative control (invalid run)"
+  },
+  "sample": {
+    "sample_id": "cdi-001-reference",
+    "kind": "PLATFORM_NEGATIVE_CONTROL",
+    "intended_outcome": "INVALID_RUN",
+    "description": "Platform-level negative control demonstrating an INVALID_RUN; not a benchmark sample outcome."
+  },
+  "bundle": {
+    "bundle_schema_version": "1.0",
+    "exported_at": "2026-12-30T10:08:47.611236+00:00",
+    "includes_artifact_content": false,
+    "includes_patch_content": false,
+    "run": {
+      "run_id": "run_demo_restart_652f46308192",
+      "submission_id": "sub_926285fe7a6642609f96cdc5eaf26191",
+      "task_id": "cdi-001",
+      "task_version": "1.0.0",
+      "state": "TERMINATED",
+      "attempt": 1,
+      "submission_type": "TRUSTED_SAMPLE",
+      "sample_id": "cdi-001-reference",
+      "sample_kind": "REFERENCE",
+      "policy_mode": "TRUSTED_SAMPLES_ONLY",
+      "policy_version": "1",
+      "policy_digest": "sha256:b34ea73df2110195857eb0f711216f12850d226d03f448d438e6865a1f6acd07",
+      "oracle_pack_id": "",
+      "oracle_pack_version": "",
+      "oracle_digest": "",
+      "signature_status": "UNSIGNED_DEVELOPMENT_MODE",
+      "environment_manifest": {},
+      "error_code": "WORKER_RESTARTED",
+      "error_detail": "execution interrupted by service restart; evidence incomplete",
+      "created_at": "2026-12-30T18:08:47.600193+08:00",
+      "started_at": null,
+      "finished_at": "2026-12-30T18:08:47.603991+08:00",
+      "duration_ms": null,
+      "is_replay": false,
+      "source_run_id": null,
+      "acknowledged_residual_risk": true
+    },
+    "observations": [],
+    "verdict": {
+      "verdict_id": "vd_demo_restart_652f46308192",
+      "run_id": "run_demo_restart_652f46308192",
+      "seq": 1,
+      "verdict": "INVALID_RUN",
+      "reason_code": "WORKER_RESTARTED",
+      "failed_critical_oracles": [],
+      "failed_mandatory_oracles": [],
+      "incomplete_oracles": [],
+      "policy_version": "1",
+      "policy_digest": "sha256:c55432eb27fef0d764eb37e7c6a8d8b0bdbf449b35ec242acf4603795f1a23d2",
+      "diagnostic_scores": {
+        "authoritative": false,
+        "affects_verdict": false,
+        "overall": {
+          "ratio": null,
+          "total": 0,
+          "passed": 0
+        },
+        "families": {}
+      },
+      "evidence_manifest_digest": null,
+      "adjudicated_at": "2026-12-30T18:08:47.603991+08:00",
+      "supersedes_verdict_id": null
+    },
+    "events": [
+      {
+        "seq": 0,
+        "from_state": null,
+        "to_state": "QUEUED",
+        "at": "2026-12-30T18:08:47.600193+08:00",
+        "detail": {
+          "note": "run created"
+        }
+      },
+      {
+        "seq": 1,
+        "from_state": "QUEUED",
+        "to_state": "RUNNING",
+        "at": "2026-12-30T18:08:47.601479+08:00",
+        "detail": {
+          "demo": "service restart during oracle execution"
+        }
+      },
+      {
+        "seq": 2,
+        "from_state": "RUNNING",
+        "to_state": "TERMINATED",
+        "at": "2026-12-30T18:08:47.603991+08:00",
+        "detail": {
+          "reason_code": "WORKER_RESTARTED"
+        }
+      }
+    ],
+    "evidence_manifest": {
+      "run_id": "run_demo_restart_652f46308192",
+      "task_id": "cdi-001",
+      "task_version": "1.0.0",
+      "created_at": "2026-12-30T10:08:47.611223Z",
+      "artifacts": []
+    },
+    "artifacts": [],
+    "verdicts": [
+      {
+        "verdict_id": "vd_demo_restart_652f46308192",
+        "run_id": "run_demo_restart_652f46308192",
+        "seq": 1,
+        "verdict": "INVALID_RUN",
+        "reason_code": "WORKER_RESTARTED",
+        "failed_critical_oracles": [],
+        "failed_mandatory_oracles": [],
+        "incomplete_oracles": [],
+        "policy_version": "1",
+        "policy_digest": "sha256:c55432eb27fef0d764eb37e7c6a8d8b0bdbf449b35ec242acf4603795f1a23d2",
+        "diagnostic_scores": {
+          "authoritative": false,
+          "affects_verdict": false,
+          "overall": {
+            "ratio": null,
+            "total": 0,
+            "passed": 0
+          },
+          "families": {}
+        },
+        "evidence_manifest_digest": null,
+        "adjudicated_at": "2026-12-30T18:08:47.603991+08:00",
+        "supersedes_verdict_id": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "resourceType": "Bundle",
+  "id": "syn-bundle-001",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Patient/pat-5002",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-5002",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/synthetic-mrn",
+            "value": "MRN-5002"
+          }
+        ],
+        "name": [
+          {
+            "given": [
+              "Maria"
+            ],
+            "family": "Garcia"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1991-12-02",
+        "extension": [
+          {
+            "url": "http://example.org/fhir/synthetic-facility",
+            "valueString": "fac-alpha"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-orphan",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-orphan",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-missing"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-HGB",
+              "display": "Hemoglobin in blood"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-01-15T08:30:00Z",
+        "valueQuantity": {
+          "value": 11.8,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-a",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-5002"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-K",
+              "display": "Potassium in serum"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-01-15T08:30:00Z",
+        "valueQuantity": {
+          "value": 4.1,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DiagnosticReport/rep-5002",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "rep-5002",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-5002"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-PANEL",
+              "display": "Synthetic metabolic panel"
+            }
+          ]
+        },
+        "issued": "2026-01-15T09:00:00Z",
+        "result": [
+          {
+            "reference": "Observation/obs-a"
+          },
+          {
+            "reference": "Observation/obs-missing"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DiagnosticReport/rep-5002b",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "rep-5002b",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-missing"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-PANEL",
+              "display": "Synthetic metabolic panel"
+            }
+          ]
+        },
+        "issued": "2026-01-15T09:00:00Z",
+        "result": [
+          {
+            "reference": "Observation/obs-a"
+          }
+        ]
+      }
+    }
+  ]
+}

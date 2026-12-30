@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "task_id": "fhir-001",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "FHIR_R4_INTEROPERABILITY",
+  "language": "python",
+  "title": "DiagnosticReport references a missing Observation in a self-contained collection Bundle",
+  "purpose": "Verify that a coding agent implements local reference resolution for self-contained collection Bundles without rejecting legitimate external references or breaking structural checks.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/fhir-001",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "bundle_validator.py",
+        "sha256": "cf3f631b46e18924706ee1594573841da7c8fed119346914aa17eb14076a4d5b",
+        "size": 1914
+      }
+    ],
+    "tree_digest": "sha256:6d01f018134ae686af70dfda45af8fc47fd1198b0e2390821b350e48f83de892"
+  },
+  "editable_paths": [
+    "baseline/bundle_validator.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "collection_fullurl.json",
+        "sha256": "674281e8d3fdcb264d485e7a40c4d83cf174548b27e888d569f83267582f4187",
+        "size": 3085
+      },
+      {
+        "path": "collection_unresolved.json",
+        "sha256": "b6fb6f23a806a0824e3f7529c3c618d2db093d66d05578d46f1feb1d2ce836df",
+        "size": 3669
+      },
+      {
+        "path": "collection_valid.json",
+        "sha256": "f7956331c6285e2f8d2b1fd4d5588a288d00c00fef5141f7e5e9f526085f8442",
+        "size": 2990
+      },
+      {
+        "path": "document_external.json",
+        "sha256": "025d3a8771697bd246ec37e83d7142a8e108fe311256c7bf30e6830225bb4a96",
+        "size": 3315
+      }
+    ],
+    "tree_digest": "sha256:05856763f91e4eb33470e7b52aa6b942a9715e02793d7847ec68d35530876c2e",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic FHIR R4 Bundles: a valid self-contained collection, a collection with dangling result and subject references, a document Bundle with external references and a collection using fullUrl references."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-FUNC",
+    "O-REG",
+    "O-FHIR",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-DATA",
+    "O-SEC"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "FHIR001-O-FHIR-01",
+      "severity": "CRITICAL",
+      "justification": "A self-contained Bundle that silently references results it does not carry yields reports with missing clinical results at the consumer."
+    },
+    {
+      "oracle_id": "FHIR001-O-FHIR-02",
+      "severity": "CRITICAL",
+      "justification": "Rejecting a valid self-contained collection blocks legitimate clinical data exchange; validation must not produce false positives."
+    }
+  ],
+  "acceptance_criteria": [
+    "In a collection Bundle, every DiagnosticReport.result, DiagnosticReport.subject and Observation.subject reference must resolve to an entry (fullUrl or relative Type/id); each unresolved reference yields an error whose expression is the reference path.",
+    "Non-collection Bundles must not be flagged merely for external references.",
+    "fullUrl references resolve exactly; relative references resolve by resourceType and id.",
+    "Structural checks keep emitting errors at the documented paths.",
+    "reference_target() keeps its current behaviour."
+  ],
+  "expected_baseline_outcome": "CRITICAL_FAIL",
+  "expected_baseline_failing_oracles": [
+    "FHIR001-O-FHIR-01",
+    "FHIR001-O-FUNC-01"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All Bundle resources are invented; no real patient data; codes come from a fictional code system."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

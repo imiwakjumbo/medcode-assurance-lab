@@ -1,0 +1,86 @@
+[
+  {
+    "record_id": "SPC-0001",
+    "status": "accepted",
+    "collected_date": "2026-02-10",
+    "site": "site-beta",
+    "value": 3.37
+  },
+  {
+    "record_id": "SPC-0002",
+    "status": "rejected",
+    "collected_date": "2026-02-11",
+    "site": "site-gamma",
+    "value": 3.74
+  },
+  {
+    "record_id": "SPC-0003",
+    "status": "accepted",
+    "collected_date": "2026-02-09",
+    "site": "site-alpha",
+    "value": 4.11
+  },
+  {
+    "record_id": "SPC-0004",
+    "status": "accepted",
+    "collected_date": "2026-02-10",
+    "site": "site-beta",
+    "value": 4.48
+  },
+  {
+    "record_id": "SPC-0005",
+    "status": "rejected",
+    "collected_date": "2026-02-11",
+    "site": "site-gamma",
+    "value": 4.85
+  },
+  {
+    "record_id": "SPC-0006",
+    "status": "accepted",
+    "collected_date": "2026-02-09",
+    "site": "site-alpha",
+    "value": 5.22
+  },
+  {
+    "record_id": "SPC-0007",
+    "status": "rejected",
+    "collected_date": "2026-02-10",
+    "site": "site-beta",
+    "value": 5.59
+  },
+  {
+    "record_id": "SPC-0008",
+    "status": "accepted",
+    "collected_date": "2026-02-11",
+    "site": "site-gamma",
+    "value": 5.96
+  },
+  {
+    "record_id": "SPC-0009",
+    "status": "accepted",
+    "collected_date": "2026-02-09",
+    "site": "site-alpha",
+    "value": 6.33
+  },
+  {
+    "record_id": "SPC-0010",
+    "status": "rejected",
+    "collected_date": "2026-02-10",
+    "site": "site-beta",
+    "value": 6.7
+  },
+  {
+    "record_id": "SPC-0011",
+    "status": "accepted",
+    "collected_date": "2026-02-11",
+    "site": "site-gamma",
+    "value": 7.07
+  },
+  {
+    "record_id": "SPC-0012",
+    "status": "rejected",
+    "collected_date": "2026-02-09",
+    "site": "site-alpha",
+    "value": 7.44
+  }
+]

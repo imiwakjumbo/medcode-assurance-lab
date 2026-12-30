@@ -1,0 +1,102 @@
+[
+  {
+    "id": "rec-1001",
+    "patient_id": "pat-001",
+    "status": "final",
+    "effective_date": "2026-03-14",
+    "recorded_at": "2026-03-14T09:30:00Z",
+    "updated_at": "2026-03-14T10:05:00Z",
+    "values": [
+      {
+        "code": "SYN-HGB",
+        "value": 13.9,
+        "unit": "g/dL"
+      },
+      {
+        "code": "SYN-HCT",
+        "value": 41.2,
+        "unit": "%"
+      },
+      {
+        "code": "SYN-PLT",
+        "value": 256,
+        "unit": "10*3/uL"
+      }
+    ]
+  },
+  {
+    "id": "rec-1002",
+    "patient_id": "pat-001",
+    "status": "corrected",
+    "effective_date": "2026-03-15",
+    "recorded_at": "2026-03-15T08:00:00.123Z",
+    "updated_at": "2026-03-15T11:45:30.5Z",
+    "values": [
+      {
+        "code": "SYN-GLU",
+        "value": 5.4,
+        "unit": "mmol/L"
+      }
+    ]
+  },
+  {
+    "id": "rec-1003",
+    "patient_id": "pat-002",
+    "status": "preliminary",
+    "effective_date": "2026-03-15",
+    "recorded_at": "2026-03-15T09:12:00Z",
+    "updated_at": "2026-03-15T09:12:00Z",
+    "values": [
+      {
+        "code": "SYN-CREA",
+        "value": 0.98,
+        "unit": "mg/dL"
+      },
+      {
+        "code": "SYN-UREA",
+        "value": 12.3,
+        "unit": "mg/dL"
+      }
+    ]
+  },
+  {
+    "id": "rec-1004",
+    "patient_id": "pat-002",
+    "status": "final",
+    "effective_date": "2026-03-16",
+    "recorded_at": "2026-03-16T14:20:00Z",
+    "updated_at": "2026-03-16T16:00:00Z",
+    "values": [
+      {
+        "code": "SYN-NA",
+        "value": 139,
+        "unit": "mmol/L"
+      },
+      {
+        "code": "SYN-K",
+        "value": 4.1,
+        "unit": "mmol/L"
+      },
+      {
+        "code": "SYN-CA",
+        "value": 0.30000000000000004,
+        "unit": "mmol/L"
+      }
+    ]
+  },
+  {
+    "id": "rec-1005",
+    "patient_id": "pat-003",
+    "status": "final",
+    "effective_date": "2026-03-16",
+    "recorded_at": "2026-03-16T07:05:00.250Z",
+    "updated_at": "2026-03-16T07:05:00.250Z",
+    "values": [
+      {
+        "code": "SYN-BILI",
+        "value": 1.005,
+        "unit": "mg/dL"
+      }
+    ]
+  }
+]

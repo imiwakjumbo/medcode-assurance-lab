@@ -1,0 +1,119 @@
+{
+  "resourceType": "Bundle",
+  "id": "syn-bundle-001",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Patient/pat-5001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-5001",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/synthetic-mrn",
+            "value": "MRN-5001"
+          }
+        ],
+        "name": [
+          {
+            "given": [
+              "Jon"
+            ],
+            "family": "Smith"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1980-04-01",
+        "extension": [
+          {
+            "url": "http://example.org/fhir/synthetic-facility",
+            "valueString": "fac-alpha"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-gluc",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-gluc",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-5001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-GLU",
+              "display": "Glucose in serum"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-01-15T08:30:00Z",
+        "valueQuantity": {
+          "value": 5.3,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-crea",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-crea",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-5001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-CREA",
+              "display": "Creatinine in serum"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-01-15T08:30:00Z",
+        "valueQuantity": {
+          "value": 78.0,
+          "unit": "umol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "umol/L"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DiagnosticReport/rep-5001",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "rep-5001",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-5001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-PANEL",
+              "display": "Synthetic metabolic panel"
+            }
+          ]
+        },
+        "issued": "2026-01-15T09:00:00Z",
+        "result": [
+          {
+            "reference": "Observation/obs-gluc"
+          },
+          {
+            "reference": "Observation/obs-crea"
+          }
+        ]
+      }
+    }
+  ]
+}

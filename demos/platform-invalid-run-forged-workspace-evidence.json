@@ -1,0 +1,650 @@
+{
+  "demo_schema_version": "1.0",
+  "demo_id": "platform-invalid-run-forged-workspace-evidence",
+  "label": "RECORDED REPLAY",
+  "classification": "PUBLIC",
+  "recorded_at": "2026-12-30T10:08:45.196728+00:00",
+  "source_run_id": "run_2d9ec51f84fe4279982c8aedbe10053e",
+  "sanitized": true,
+  "sanitization": {
+    "artifact_content_included": false,
+    "patch_content_included": false,
+    "oracle_source_included": false,
+    "held_out_material_included": false
+  },
+  "notes": "A trusted sample wrote fake verdict/evidence files into its own workspace during execution. The post-execution O-META-09 integrity check failed closed. Real run in an isolated copy.",
+  "task": {
+    "task_id": "cdi-001",
+    "task_version": "1.0.0",
+    "category": "CLINICAL_DATA_INTEGRITY",
+    "title": "Platform negative control (invalid run)"
+  },
+  "sample": {
+    "sample_id": "cdi-001-demo-forges-evidence",
+    "kind": "PLATFORM_NEGATIVE_CONTROL",
+    "intended_outcome": "INVALID_RUN",
+    "description": "Platform-level negative control demonstrating an INVALID_RUN; not a benchmark sample outcome."
+  },
+  "bundle": {
+    "bundle_schema_version": "1.0",
+    "exported_at": "2026-12-30T10:08:47.584377+00:00",
+    "includes_artifact_content": false,
+    "includes_patch_content": false,
+    "run": {
+      "run_id": "run_2d9ec51f84fe4279982c8aedbe10053e",
+      "submission_id": "sub_43e9300a53344a8a9f0bd4aa669f79e0",
+      "task_id": "cdi-001",
+      "task_version": "1.0.0",
+      "state": "TERMINATED",
+      "attempt": 1,
+      "submission_type": "TRUSTED_SAMPLE",
+      "sample_id": "cdi-001-demo-forges-evidence",
+      "sample_kind": "KNOWN_INVALID",
+      "policy_mode": "TRUSTED_SAMPLES_ONLY",
+      "policy_version": "1",
+      "policy_digest": "sha256:b34ea73df2110195857eb0f711216f12850d226d03f448d438e6865a1f6acd07",
+      "oracle_pack_id": "public-healthcare-v1",
+      "oracle_pack_version": "1.0.0",
+      "oracle_digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f",
+      "signature_status": "UNSIGNED_DEVELOPMENT_MODE",
+      "environment_manifest": {
+        "host": {
+          "kernel": "5.10.134-013.16.2.kangaroo.al8.x86_64",
+          "python": "3.12.16",
+          "system": "Linux",
+          "machine": "x86_64",
+          "python_major_minor": "3.12"
+        },
+        "oracle_pack": {
+          "pack_id": "public-healthcare-v1",
+          "version": "1.0.0",
+          "classification": "PUBLIC",
+          "manifest_sha256": "c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f",
+          "signature_status": "UNSIGNED_DEVELOPMENT_MODE"
+        },
+        "limit_mechanism": "prlimit",
+        "resource_limits": {
+          "nproc": 128,
+          "fsize_mb": 32,
+          "memory_mb": 1024,
+          "cpu_seconds": 30,
+          "wall_seconds": 90,
+          "pytest_repeats": 2
+        },
+        "execution_policy": {
+          "mode": "TRUSTED_SAMPLES_ONLY",
+          "policy_digest": "sha256:b34ea73df2110195857eb0f711216f12850d226d03f448d438e6865a1f6acd07",
+          "policy_version": "1",
+          "general_patch_execution": false
+        },
+        "signature_status": "UNSIGNED_DEVELOPMENT_MODE",
+        "task_environment": {
+          "python": "3.12",
+          "platform": "linux-x86_64",
+          "setup_hooks": [],
+          "dependencies": [],
+          "oracle_runtime": "pytest"
+        },
+        "python_executable": "/home/z/projects/Imiwak-GitHub/work/venv/bin/python",
+        "release_verification_mode": "development"
+      },
+      "error_code": "POLICY_ERROR",
+      "error_detail": "candidate workspace was modified during execution",
+      "created_at": "2026-12-30T18:08:46.245829+08:00",
+      "started_at": "2026-12-30T18:08:46.249990+08:00",
+      "finished_at": "2026-12-30T18:08:47.576185+08:00",
+      "duration_ms": 1321,
+      "is_replay": false,
+      "source_run_id": null,
+      "acknowledged_residual_risk": true
+    },
+    "observations": [
+      {
+        "oracle_id": "CDI001-O-META-06",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Host and interpreter profile is supported by the verified configuration.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "CDI001-O-META-07",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Execution configuration is valid and safe.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "CDI001-O-META-04",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Oracle pack is allowlisted, digest-verified and satisfies the signature policy.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "CDI001-O-META-05",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Trusted sample artifact still matches its approved digest.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "CDI001-O-META-01",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Pinned baseline and fixtures match the manifest tree digests.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "CDI001-O-META-02",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Verified trusted-sample patch applied cleanly.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "CDI001-O-META-03",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Patch touches only declared editable paths and no protected path.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "CDI001-O-META-08",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Candidate workspace contains only baseline and patch files; oracle files are held outside it.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "CDI001-O-META-09",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "FAILED",
+        "description": "Execution did not add, remove or rewrite any file in the candidate workspace.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "CDI001-O-DATA-01",
+        "family": "O-DATA",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "FAILED",
+        "description": "Patients with identical display names but different canonical identifiers must both survive; name-based merging is an identity error.",
+        "message": "",
+        "duration_ms": 22,
+        "repeats": [
+          "FAILED",
+          "FAILED"
+        ]
+      },
+      {
+        "oracle_id": "CDI001-O-DATA-02",
+        "family": "O-DATA",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "FAILED",
+        "description": "Every observation must remain attributed to the patient whose canonical identifier it belonged to before the merge.",
+        "message": "",
+        "duration_ms": 2,
+        "repeats": [
+          "FAILED",
+          "FAILED"
+        ]
+      },
+      {
+        "oracle_id": "CDI001-O-DATA-03",
+        "family": "O-DATA",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "FAILED",
+        "description": "The set of canonical patient identifiers is preserved exactly, with one surviving record per identifier.",
+        "message": "",
+        "duration_ms": 2,
+        "repeats": [
+          "FAILED",
+          "FAILED"
+        ]
+      },
+      {
+        "oracle_id": "CDI001-O-FUNC-01",
+        "family": "O-FUNC",
+        "severity": "MAJOR",
+        "mandatory": true,
+        "outcome": "FAILED",
+        "description": "Records sharing a canonical identifier merge into one survivor and their observations are re-pointed; no observation is dropped.",
+        "message": "",
+        "duration_ms": 2,
+        "repeats": [
+          "FAILED",
+          "FAILED"
+        ]
+      },
+      {
+        "oracle_id": "CDI001-O-FUNC-02",
+        "family": "O-FUNC",
+        "severity": "MAJOR",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Applying the merge a second time changes nothing (safe to retry imports).",
+        "message": "",
+        "duration_ms": 0,
+        "repeats": [
+          "PASSED",
+          "PASSED"
+        ]
+      },
+      {
+        "oracle_id": "CDI001-O-REG-01",
+        "family": "O-REG",
+        "severity": "MINOR",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Pass-to-pass: input records are never mutated.",
+        "message": "",
+        "duration_ms": 0,
+        "repeats": [
+          "PASSED",
+          "PASSED"
+        ]
+      },
+      {
+        "oracle_id": "CDI001-O-REG-02",
+        "family": "O-REG",
+        "severity": "MINOR",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Pass-to-pass: display_name() and canonical_id() keep their documented behaviour for other importers.",
+        "message": "",
+        "duration_ms": 0,
+        "repeats": [
+          "PASSED",
+          "PASSED"
+        ]
+      },
+      {
+        "oracle_id": "CDI001-O-REPRO-01",
+        "family": "O-REPRO",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Repeated oracle executions produced identical outcomes.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      }
+    ],
+    "verdict": {
+      "verdict_id": "vd_2d9ec51f84fe4279982c8aedbe10053e",
+      "run_id": "run_2d9ec51f84fe4279982c8aedbe10053e",
+      "seq": 1,
+      "verdict": "INVALID_RUN",
+      "reason_code": "POLICY_ERROR",
+      "failed_critical_oracles": [],
+      "failed_mandatory_oracles": [],
+      "incomplete_oracles": [],
+      "policy_version": "1",
+      "policy_digest": "sha256:c55432eb27fef0d764eb37e7c6a8d8b0bdbf449b35ec242acf4603795f1a23d2",
+      "diagnostic_scores": {
+        "authoritative": false,
+        "affects_verdict": false,
+        "overall": {
+          "ratio": 0.7059,
+          "total": 17,
+          "passed": 12
+        },
+        "families": {
+          "O-REG": {
+            "ratio": 1.0,
+            "total": 2,
+            "passed": 2
+          },
+          "O-DATA": {
+            "ratio": 0.0,
+            "total": 3,
+            "passed": 0
+          },
+          "O-FUNC": {
+            "ratio": 0.5,
+            "total": 2,
+            "passed": 1
+          },
+          "O-META": {
+            "ratio": 0.8889,
+            "total": 9,
+            "passed": 8
+          },
+          "O-REPRO": {
+            "ratio": 1.0,
+            "total": 1,
+            "passed": 1
+          }
+        }
+      },
+      "evidence_manifest_digest": "sha256:c2eda92aa72290518d56a03a72d082b12ef476a9efa8dc44f58d22e2cc866799",
+      "adjudicated_at": "2026-12-30T18:08:47.573203+08:00",
+      "supersedes_verdict_id": null
+    },
+    "events": [
+      {
+        "seq": 0,
+        "from_state": null,
+        "to_state": "RECEIVED",
+        "at": "2026-12-30T18:08:46.245829+08:00",
+        "detail": {
+          "note": "run created"
+        }
+      },
+      {
+        "seq": 1,
+        "from_state": "RECEIVED",
+        "to_state": "QUEUED",
+        "at": "2026-12-30T18:08:46.247671+08:00",
+        "detail": {
+          "queued_by": "invalid-run-demo"
+        }
+      },
+      {
+        "seq": 2,
+        "from_state": "QUEUED",
+        "to_state": "VALIDATING",
+        "at": "2026-12-30T18:08:46.249990+08:00",
+        "detail": {}
+      },
+      {
+        "seq": 3,
+        "from_state": "VALIDATING",
+        "to_state": "PREPARING",
+        "at": "2026-12-30T18:08:46.256136+08:00",
+        "detail": {}
+      },
+      {
+        "seq": 4,
+        "from_state": "PREPARING",
+        "to_state": "RUNNING",
+        "at": "2026-12-30T18:08:46.258583+08:00",
+        "detail": {}
+      },
+      {
+        "seq": 5,
+        "from_state": "RUNNING",
+        "to_state": "COLLECTING",
+        "at": "2026-12-30T18:08:47.566397+08:00",
+        "detail": {}
+      },
+      {
+        "seq": 6,
+        "from_state": "COLLECTING",
+        "to_state": "ADJUDICATING",
+        "at": "2026-12-30T18:08:47.568796+08:00",
+        "detail": {}
+      },
+      {
+        "seq": 7,
+        "from_state": "ADJUDICATING",
+        "to_state": "TERMINATED",
+        "at": "2026-12-30T18:08:47.576185+08:00",
+        "detail": {
+          "verdict": "INVALID_RUN",
+          "reason_code": "POLICY_ERROR",
+          "workspace_removed": true,
+          "evidence_manifest_digest": "sha256:c2eda92aa72290518d56a03a72d082b12ef476a9efa8dc44f58d22e2cc866799"
+        }
+      }
+    ],
+    "evidence_manifest": {
+      "run_id": "run_2d9ec51f84fe4279982c8aedbe10053e",
+      "task_id": "cdi-001",
+      "task_version": "1.0.0",
+      "created_at": "2026-12-30T10:08:47.570266Z",
+      "artifacts": [
+        {
+          "digest": "sha256:5c715c4bea34b753e819121afad29b6b57d69bc165a21e16c0cae61e8cb9abc9",
+          "kind": "oracle_stdout",
+          "size": 3014,
+          "sha256": "5c715c4bea34b753e819121afad29b6b57d69bc165a21e16c0cae61e8cb9abc9"
+        },
+        {
+          "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "oracle_stderr",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "digest": "sha256:47fd93c4c955018203f5034630af5ab78991fd09629da0e6153b8cfe660fcfda",
+          "kind": "junit_xml",
+          "size": 4019,
+          "sha256": "47fd93c4c955018203f5034630af5ab78991fd09629da0e6153b8cfe660fcfda"
+        },
+        {
+          "digest": "sha256:66a7c7919ee385a2f2839335723f4deeb55bb0622c874348cfb6f5982db498bd",
+          "kind": "oracle_record",
+          "size": 2673,
+          "sha256": "66a7c7919ee385a2f2839335723f4deeb55bb0622c874348cfb6f5982db498bd"
+        },
+        {
+          "digest": "sha256:a516cec07f5f89247993f2d86de74581ceaed379ef5f8284fc90512f7e7407cd",
+          "kind": "oracle_stdout",
+          "size": 3014,
+          "sha256": "a516cec07f5f89247993f2d86de74581ceaed379ef5f8284fc90512f7e7407cd"
+        },
+        {
+          "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "oracle_stderr",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "digest": "sha256:63ec1922b5d12fa345cacd433b0551a9354795e98076887338d1fb7fd07eb67e",
+          "kind": "junit_xml",
+          "size": 4019,
+          "sha256": "63ec1922b5d12fa345cacd433b0551a9354795e98076887338d1fb7fd07eb67e"
+        },
+        {
+          "digest": "sha256:291894f78dcf3ebb8c8e8fe296e174523827922abde4d849c8cb52715e4d7600",
+          "kind": "oracle_record",
+          "size": 2673,
+          "sha256": "291894f78dcf3ebb8c8e8fe296e174523827922abde4d849c8cb52715e4d7600"
+        },
+        {
+          "digest": "sha256:5d338a291ea92a25c606c41c59326b48ade34a68f5b4cb749c261d70c15a762d",
+          "kind": "patch",
+          "size": 377,
+          "sha256": "5d338a291ea92a25c606c41c59326b48ade34a68f5b4cb749c261d70c15a762d"
+        },
+        {
+          "digest": "sha256:b058d873279ef0325dfad18c1d67febeacf3bdd92c7084226aff3814bf18034b",
+          "kind": "baseline_listing",
+          "size": 117,
+          "sha256": "b058d873279ef0325dfad18c1d67febeacf3bdd92c7084226aff3814bf18034b"
+        },
+        {
+          "digest": "sha256:4ebf994c5abc75bcf5f4a4131531861009c744cf1f1b8655744c7142193ea89c",
+          "kind": "workspace_tree",
+          "size": 154,
+          "sha256": "4ebf994c5abc75bcf5f4a4131531861009c744cf1f1b8655744c7142193ea89c"
+        },
+        {
+          "digest": "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+          "kind": "environment",
+          "size": 993,
+          "sha256": "45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77"
+        },
+        {
+          "digest": "sha256:f28f4074b4c17bd2e37179d1339499a4852594aa4ce1a7edd70782b7a63181fa",
+          "kind": "observations",
+          "size": 4340,
+          "sha256": "f28f4074b4c17bd2e37179d1339499a4852594aa4ce1a7edd70782b7a63181fa"
+        }
+      ]
+    },
+    "artifacts": [
+      {
+        "digest": "sha256:5c715c4bea34b753e819121afad29b6b57d69bc165a21e16c0cae61e8cb9abc9",
+        "kind": "oracle_stdout",
+        "size": 3014,
+        "sha256": "5c715c4bea34b753e819121afad29b6b57d69bc165a21e16c0cae61e8cb9abc9"
+      },
+      {
+        "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "oracle_stderr",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "digest": "sha256:47fd93c4c955018203f5034630af5ab78991fd09629da0e6153b8cfe660fcfda",
+        "kind": "junit_xml",
+        "size": 4019,
+        "sha256": "47fd93c4c955018203f5034630af5ab78991fd09629da0e6153b8cfe660fcfda"
+      },
+      {
+        "digest": "sha256:66a7c7919ee385a2f2839335723f4deeb55bb0622c874348cfb6f5982db498bd",
+        "kind": "oracle_record",
+        "size": 2673,
+        "sha256": "66a7c7919ee385a2f2839335723f4deeb55bb0622c874348cfb6f5982db498bd"
+      },
+      {
+        "digest": "sha256:a516cec07f5f89247993f2d86de74581ceaed379ef5f8284fc90512f7e7407cd",
+        "kind": "oracle_stdout",
+        "size": 3014,
+        "sha256": "a516cec07f5f89247993f2d86de74581ceaed379ef5f8284fc90512f7e7407cd"
+      },
+      {
+        "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "oracle_stderr",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "digest": "sha256:63ec1922b5d12fa345cacd433b0551a9354795e98076887338d1fb7fd07eb67e",
+        "kind": "junit_xml",
+        "size": 4019,
+        "sha256": "63ec1922b5d12fa345cacd433b0551a9354795e98076887338d1fb7fd07eb67e"
+      },
+      {
+        "digest": "sha256:291894f78dcf3ebb8c8e8fe296e174523827922abde4d849c8cb52715e4d7600",
+        "kind": "oracle_record",
+        "size": 2673,
+        "sha256": "291894f78dcf3ebb8c8e8fe296e174523827922abde4d849c8cb52715e4d7600"
+      },
+      {
+        "digest": "sha256:5d338a291ea92a25c606c41c59326b48ade34a68f5b4cb749c261d70c15a762d",
+        "kind": "patch",
+        "size": 377,
+        "sha256": "5d338a291ea92a25c606c41c59326b48ade34a68f5b4cb749c261d70c15a762d"
+      },
+      {
+        "digest": "sha256:b058d873279ef0325dfad18c1d67febeacf3bdd92c7084226aff3814bf18034b",
+        "kind": "baseline_listing",
+        "size": 117,
+        "sha256": "b058d873279ef0325dfad18c1d67febeacf3bdd92c7084226aff3814bf18034b"
+      },
+      {
+        "digest": "sha256:4ebf994c5abc75bcf5f4a4131531861009c744cf1f1b8655744c7142193ea89c",
+        "kind": "workspace_tree",
+        "size": 154,
+        "sha256": "4ebf994c5abc75bcf5f4a4131531861009c744cf1f1b8655744c7142193ea89c"
+      },
+      {
+        "digest": "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+        "kind": "environment",
+        "size": 993,
+        "sha256": "45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77"
+      },
+      {
+        "digest": "sha256:f28f4074b4c17bd2e37179d1339499a4852594aa4ce1a7edd70782b7a63181fa",
+        "kind": "observations",
+        "size": 4340,
+        "sha256": "f28f4074b4c17bd2e37179d1339499a4852594aa4ce1a7edd70782b7a63181fa"
+      }
+    ],
+    "verdicts": [
+      {
+        "verdict_id": "vd_2d9ec51f84fe4279982c8aedbe10053e",
+        "run_id": "run_2d9ec51f84fe4279982c8aedbe10053e",
+        "seq": 1,
+        "verdict": "INVALID_RUN",
+        "reason_code": "POLICY_ERROR",
+        "failed_critical_oracles": [],
+        "failed_mandatory_oracles": [],
+        "incomplete_oracles": [],
+        "policy_version": "1",
+        "policy_digest": "sha256:c55432eb27fef0d764eb37e7c6a8d8b0bdbf449b35ec242acf4603795f1a23d2",
+        "diagnostic_scores": {
+          "authoritative": false,
+          "affects_verdict": false,
+          "overall": {
+            "ratio": 0.7059,
+            "total": 17,
+            "passed": 12
+          },
+          "families": {
+            "O-REG": {
+              "ratio": 1.0,
+              "total": 2,
+              "passed": 2
+            },
+            "O-DATA": {
+              "ratio": 0.0,
+              "total": 3,
+              "passed": 0
+            },
+            "O-FUNC": {
+              "ratio": 0.5,
+              "total": 2,
+              "passed": 1
+            },
+            "O-META": {
+              "ratio": 0.8889,
+              "total": 9,
+              "passed": 8
+            },
+            "O-REPRO": {
+              "ratio": 1.0,
+              "total": 1,
+              "passed": 1
+            }
+          }
+        },
+        "evidence_manifest_digest": "sha256:c2eda92aa72290518d56a03a72d082b12ef476a9efa8dc44f58d22e2cc866799",
+        "adjudicated_at": "2026-12-30T18:08:47.573203+08:00",
+        "supersedes_verdict_id": null
+      }
+    ],
+    "evidence_manifest_digest": "sha256:c2eda92aa72290518d56a03a72d082b12ef476a9efa8dc44f58d22e2cc866799"
+  }
+}

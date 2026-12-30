@@ -1,0 +1,132 @@
+{
+  "resourceType": "Bundle",
+  "id": "syn-bundle-001",
+  "type": "document",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Composition/comp-5003",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "comp-5003",
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-NOTE",
+              "display": "Synthetic discharge summary"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pat-5003"
+        },
+        "encounter": {
+          "reference": "Encounter/enc-pat-5003"
+        },
+        "date": "2026-03-01T10:00:00Z",
+        "author": [
+          {
+            "reference": "Practitioner/pract-5003"
+          }
+        ],
+        "title": "Synthetic discharge summary",
+        "section": [
+          {
+            "title": "Results",
+            "entry": [
+              {
+                "reference": "DiagnosticReport/rep-5003"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/pat-5003",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-5003",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/synthetic-mrn",
+            "value": "MRN-5003"
+          }
+        ],
+        "name": [
+          {
+            "given": [
+              "Asha"
+            ],
+            "family": "Patel"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1975-09-17",
+        "extension": [
+          {
+            "url": "http://example.org/fhir/synthetic-facility",
+            "valueString": "fac-alpha"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-5003",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-5003",
+        "status": "final",
+        "subject": {
+          "reference": "https://example.org/fhir/Patient/pat-ext"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-GLU",
+              "display": "Glucose in serum"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-01-15T08:30:00Z",
+        "valueQuantity": {
+          "value": 6.1,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DiagnosticReport/rep-5003",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "rep-5003",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-5003"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-PANEL",
+              "display": "Synthetic metabolic panel"
+            }
+          ]
+        },
+        "issued": "2026-01-15T09:00:00Z",
+        "result": [
+          {
+            "reference": "Observation/obs-5003"
+          },
+          {
+            "reference": "https://example.org/fhir/Observation/xyz"
+          }
+        ]
+      }
+    }
+  ]
+}

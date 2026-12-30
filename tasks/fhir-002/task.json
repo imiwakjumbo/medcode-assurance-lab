@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "task_id": "fhir-002",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "FHIR_R4_INTEROPERABILITY",
+  "language": "python",
+  "title": "Observation export rounds numeric values and replaces unsupported units",
+  "purpose": "Verify that a coding agent repairs a clinical content defect in a FHIR export (value rounding and unit substitution) without altering source semantics or breaking prior behaviour.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/fhir-002",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "fhir_export.py",
+        "sha256": "55b7d7461d8825726a3d094a5cd2922bde9250c51bc003d3b45beb919ae66524",
+        "size": 1852
+      }
+    ],
+    "tree_digest": "sha256:cd25aadada922969b5fa2ced2ad752036ee914de965415027aa0058a1f30e211"
+  },
+  "editable_paths": [
+    "baseline/fhir_export.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "bundle.json",
+        "sha256": "e57222087d0d5ab9026089680a9c32a162382816ad34e560959f9ee2412b7dbd",
+        "size": 6723
+      }
+    ],
+    "tree_digest": "sha256:5541ef6ed8523fbf97bff0790c9703b534b89dce7e70eca2fba781c216ef3097",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic FHIR R4 searchset Bundle of Observations with long decimal values in mmol/L, g/dL, mg/dL, %, U/L and 10*3/uL, one Observation without valueQuantity, and interleaved Patient and DiagnosticReport entries."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-FUNC",
+    "O-REG",
+    "O-FHIR",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-DATA",
+    "O-SEC"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "FHIR002-O-FHIR-01",
+      "severity": "CRITICAL",
+      "justification": "A numeric result altered by rounding no longer equals the instrument value; trend matching and decision support on exported rows diverge from the source."
+    },
+    {
+      "oracle_id": "FHIR002-O-FHIR-02",
+      "severity": "CRITICAL",
+      "justification": "A number reported with a different unit than measured changes its clinical meaning entirely (for example a percentage or enzyme activity read as a concentration)."
+    }
+  ],
+  "acceptance_criteria": [
+    "valueQuantity.value is exported exactly (no rounding, no unit conversion), including long decimals.",
+    "valueQuantity.unit, .system and .code are exported exactly as the source strings; no unit mapping or default unit.",
+    "Observations without valueQuantity export value None and unit, system and ucum_code None.",
+    "export_bundle exports Observations in entry order, skipping other resource types, with exactly the keys id, subject, code, effective, value, unit, system, ucum_code.",
+    "quantity_signature() keeps its current behaviour and inputs are not mutated."
+  ],
+  "expected_baseline_outcome": "CRITICAL_FAIL",
+  "expected_baseline_failing_oracles": [
+    "FHIR002-O-FHIR-01",
+    "FHIR002-O-FHIR-02"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All Observation records are invented; no real patient data; codes come from a fictional code system."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

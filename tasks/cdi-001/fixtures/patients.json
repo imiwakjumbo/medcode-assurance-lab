@@ -1,0 +1,102 @@
+[
+  {
+    "resourceType": "Patient",
+    "id": "pat-0001",
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-mrn",
+        "value": "MRN-0001"
+      }
+    ],
+    "name": [
+      {
+        "given": [
+          "Jon"
+        ],
+        "family": "Smith"
+      }
+    ],
+    "gender": "male",
+    "birthDate": "1980-04-01"
+  },
+  {
+    "resourceType": "Patient",
+    "id": "pat-0002",
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-mrn",
+        "value": "MRN-0001"
+      }
+    ],
+    "name": [
+      {
+        "given": [
+          "Jonathan"
+        ],
+        "family": "Smith"
+      }
+    ],
+    "gender": "male",
+    "birthDate": "1980-04-01"
+  },
+  {
+    "resourceType": "Patient",
+    "id": "pat-9002",
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-mrn",
+        "value": "MRN-9002"
+      }
+    ],
+    "name": [
+      {
+        "given": [
+          "Jon"
+        ],
+        "family": "Smith"
+      }
+    ],
+    "gender": "male",
+    "birthDate": "1975-09-17"
+  },
+  {
+    "resourceType": "Patient",
+    "id": "pat-0004",
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-mrn",
+        "value": "MRN-0004"
+      }
+    ],
+    "name": [
+      {
+        "given": [
+          "Maria"
+        ],
+        "family": "Garcia"
+      }
+    ],
+    "gender": "female",
+    "birthDate": "1991-12-02"
+  },
+  {
+    "resourceType": "Patient",
+    "id": "pat-0005",
+    "identifier": [
+      {
+        "system": "http://example.org/fhir/synthetic-mrn",
+        "value": "MRN-0004"
+      }
+    ],
+    "name": [
+      {
+        "given": [
+          "María"
+        ],
+        "family": "García"
+      }
+    ],
+    "gender": "female",
+    "birthDate": "1991-12-02"
+  }
+]

@@ -1,0 +1,34 @@
+<testsuites id="" name="" tests="14" failures="0" skipped="0" errors="0" time="7.514168">
+<testsuite name="dashboard.spec.ts" timestamp="2026-12-30T10:10:04.805Z" hostname="desktop-chromium" tests="7" failures="0" skipped="0" time="3.259" errors="0">
+<testcase name="canonical data and restricted-mode presentation › overview shows real counts, all four verdicts and the residual-risk notice" classname="dashboard.spec.ts" time="0.429">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › navigation is keyboard operable" classname="dashboard.spec.ts" time="0.534">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › runs list and run detail expose one canonical verdict record" classname="dashboard.spec.ts" time="0.662">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › demonstrations are labelled RECORDED REPLAY and classified" classname="dashboard.spec.ts" time="0.653">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › research page is explicitly empty" classname="dashboard.spec.ts" time="0.305">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › administration shows the restricted policy and absent assurances" classname="dashboard.spec.ts" time="0.429">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › no horizontal overflow at the viewport width" classname="dashboard.spec.ts" time="0.247">
+</testcase>
+</testsuite>
+<testsuite name="dashboard.spec.ts" timestamp="2026-12-30T10:10:04.805Z" hostname="mobile-chromium" tests="7" failures="0" skipped="0" time="2.751" errors="0">
+<testcase name="canonical data and restricted-mode presentation › overview shows real counts, all four verdicts and the residual-risk notice" classname="dashboard.spec.ts" time="0.329">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › navigation is keyboard operable" classname="dashboard.spec.ts" time="0.507">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › runs list and run detail expose one canonical verdict record" classname="dashboard.spec.ts" time="0.538">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › demonstrations are labelled RECORDED REPLAY and classified" classname="dashboard.spec.ts" time="0.561">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › research page is explicitly empty" classname="dashboard.spec.ts" time="0.283">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › administration shows the restricted policy and absent assurances" classname="dashboard.spec.ts" time="0.327">
+</testcase>
+<testcase name="canonical data and restricted-mode presentation › no horizontal overflow at the viewport width" classname="dashboard.spec.ts" time="0.206">
+</testcase>
+</testsuite>
+</testsuites>

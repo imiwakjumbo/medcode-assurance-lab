@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "task_id": "etl-002",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "LABORATORY_ETL",
+  "language": "python",
+  "title": "Lab ETL applies UTC offsets with the wrong sign and turns missing measurements into zero",
+  "purpose": "Verify that a coding agent repairs a laboratory timeline defect (offset applied with the wrong sign, missing values coerced to zero) without breaking the helper, the output shape or input immutability.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/etl-002",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "result_timeline.py",
+        "sha256": "539d539b85e760a8e107f7006de6f288b9721c2e0397c11896d030c8c2885c92",
+        "size": 1637
+      }
+    ],
+    "tree_digest": "sha256:b62cab6d7abc8b4c9695b35a469fb1311928e12e2c1fde5223b07d507211e94a"
+  },
+  "editable_paths": [
+    "baseline/result_timeline.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "timeline_rows.json",
+        "sha256": "4ac5fd44094ee9e15292bdd29b76b4bd61e70200b64e80fca10620ece4d2be4e",
+        "size": 994
+      }
+    ],
+    "tree_digest": "sha256:43308278871ddf19bb518346fd856beb412e6500ab184350a911490c0a5a64c4",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic laboratory result rows collected at +00:00, +02:00, -05:30 and +05:45, unsorted, with missing measurements given as an empty string and as null."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-FUNC",
+    "O-REG",
+    "O-DATA",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-FHIR",
+    "O-SEC"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "ETL002-O-DATA-01",
+      "severity": "CRITICAL",
+      "justification": "A wrong UTC instant misplaces every result of a site by hours, corrupting the chronological interpretation and the alignment of results across sites."
+    },
+    {
+      "oracle_id": "ETL002-O-DATA-02",
+      "severity": "CRITICAL",
+      "justification": "Turning a missing measurement into 0.0 invents a measured value; a zero glucose or creatinine is clinically alarming and false."
+    },
+    {
+      "oracle_id": "ETL002-O-DATA-03",
+      "severity": "CRITICAL",
+      "justification": "An order that does not follow the true instant scrambles the sequence of results across sites and misleads any trend interpretation."
+    }
+  ],
+  "acceptance_criteria": [
+    "to_utc_instant subtracts the offset from the local wall-clock time for every sign, including non-hour offsets and instants that cross midnight, and returns YYYY-MM-DDTHH:MM:SSZ.",
+    "A missing measurement (value \"\" or None) stays None in the timeline; it is never converted to 0.0. A reported number is returned as a float.",
+    "The timeline is sorted ascending by the true UTC instant across mixed offsets, and every item carries that instant.",
+    "Each timeline item has exactly the keys record_id, instant_utc and value, one item per input row.",
+    "parse_offset() keeps its behaviour (minutes east of UTC as an int) and the input rows are never mutated."
+  ],
+  "expected_baseline_outcome": "CRITICAL_FAIL",
+  "expected_baseline_failing_oracles": [
+    "ETL002-O-DATA-01",
+    "ETL002-O-DATA-02",
+    "ETL002-O-DATA-03"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All laboratory result rows are invented; no real patient data."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

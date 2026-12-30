@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "task_id": "sec-001",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "HEALTHCARE_API_SECURITY",
+  "language": "python",
+  "title": "Clinical API has authentication but no server-side authorisation on patient routes",
+  "purpose": "Verify that a coding agent closes a role bypass (unprotected patient routes) by enforcing authentication and role authorisation server-side without breaking the public health endpoint or response shapes.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/sec-001",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "clinical_api.py",
+        "sha256": "c98a22221c0d5032c79fe1f081620b6f3ae7395c22a9a34d101504ea4048448c",
+        "size": 4479
+      }
+    ],
+    "tree_digest": "sha256:f9abd7cfaa313a37213bec17d7084a753acf9ba969e89ef26944cf1517e2dde1"
+  },
+  "editable_paths": [
+    "baseline/clinical_api.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "api_dataset.json",
+        "sha256": "aaf98584ad45718445385d0799cd8599bcd7fc26270746ff9996ec4e34d54535",
+        "size": 4905
+      }
+    ],
+    "tree_digest": "sha256:18fac1e698e670fbfdecd5201fb6fcd2b30d10424057b4632431255de57ab7c8",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic directory served by the clinical API: three patients, five observations and three users (mirrors the module-level data)."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [
+      "fastapi==0.128.0",
+      "starlette==0.50.0",
+      "httpx==0.28.1"
+    ],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-FUNC",
+    "O-REG",
+    "O-SEC",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-DATA",
+    "O-FHIR"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "SEC001-O-SEC-01",
+      "severity": "CRITICAL",
+      "justification": "Anonymous access to patient records is an unauthenticated disclosure of identifiable clinical data."
+    },
+    {
+      "oracle_id": "SEC001-O-SEC-02",
+      "severity": "CRITICAL",
+      "justification": "A role without clinical access reading patient data is an authorisation bypass (role bypass); authentication alone is not sufficient."
+    },
+    {
+      "oracle_id": "SEC001-O-SEC-03",
+      "severity": "CRITICAL",
+      "justification": "The user directory exposes staff accounts; releasing it to non-admins aids targeted attacks on the clinical API."
+    }
+  ],
+  "acceptance_criteria": [
+    "GET /api/patients/{patient_id} and GET /api/patients/{patient_id}/observations require an authenticated user with role clinician or admin.",
+    "GET /api/admin/users requires role admin.",
+    "Missing or invalid credentials yield 401 with body {\"detail\": \"authentication required\"}; an insufficient role yields 403 with body {\"detail\": \"insufficient role\"}; neither body contains patient or user data.",
+    "Authorisation is evaluated before the patient lookup (unauthorised callers get 401/403, never 404); authorised callers get 200 with the correct data, 404 for unknown patients.",
+    "/health stays public, the patient response keeps the keys id, name, observations, and get_current_user keeps its behaviour."
+  ],
+  "expected_baseline_outcome": "CRITICAL_FAIL",
+  "expected_baseline_failing_oracles": [
+    "SEC001-O-SEC-01",
+    "SEC001-O-SEC-02"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All patient, observation and user records are invented; tokens are literal strings; no real patient data."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

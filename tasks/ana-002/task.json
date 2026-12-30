@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "task_id": "ana-002",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "ANALYTICS_REPORTING",
+  "language": "python",
+  "title": "CSV export ignores the dashboard filters applied to the report",
+  "purpose": "Verify that a coding agent makes the CSV export agree with the filtered API/dashboard report without reformatting exported values or breaking the shared date and filter helpers.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/ana-002",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "report_export.py",
+        "sha256": "adb418f7af4b0d609c6b85ca7a2f96b7248dad68766db70cf8b130d1cd6520e9",
+        "size": 3229
+      }
+    ],
+    "tree_digest": "sha256:20383b9742b1b3122317a24c8dd7889afaefcc3b9b696dd7e238df5483010961"
+  },
+  "editable_paths": [
+    "baseline/report_export.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "results.json",
+        "sha256": "567f86f378370d54554eef2048c9da747b0a7ef033c86abf07845c343567df6f",
+        "size": 2712
+      }
+    ],
+    "tree_digest": "sha256:86ab78f63dc7d2338ddcc26fc6720c05ed3e07f41245d44be23445f72d91967f",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic laboratory result rows: 15 records over three collection dates and two statuses, with CSV-hostile text values and high-precision numbers."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-FUNC",
+    "O-REG",
+    "O-DATA",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-FHIR",
+    "O-SEC"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "ANA002-O-DATA-01",
+      "severity": "CRITICAL",
+      "justification": "The exported CSV is the input of downstream review and billing reconciliation: a rounded or reformatted numeric result, or an altered date, silently changes the clinical figure that leaves the system."
+    }
+  ],
+  "acceptance_criteria": [
+    "Every exported row is an exact copy of its source row (no rounding or reformatting of numbers, dates unchanged).",
+    "For every filter combination the CSV row set equals the API filtered row set and an independently filtered row set.",
+    "The CSV row count agrees with the report totals; with no filters the export is the whole batch.",
+    "The export starts with the header record_id,collected_date,status,value and round-trips text containing commas and quotes.",
+    "filter_rows and format_date keep their current behaviour; inputs, filters and the report are not mutated."
+  ],
+  "expected_baseline_outcome": "FAIL",
+  "expected_baseline_failing_oracles": [
+    "ANA002-O-DATA-02",
+    "ANA002-O-FUNC-01"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All result records are invented; no real patient data."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

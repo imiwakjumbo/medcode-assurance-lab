@@ -1,0 +1,49 @@
+[
+  {
+    "record_id": " REC-101 ",
+    "patient_id": "pat-001",
+    "status": "final",
+    "value": 5.4,
+    "collected_date": "2026-02-10",
+    "analyte": "SYN-GLU"
+  },
+  {
+    "record_id": "rec-102",
+    "patient_id": "pat-001",
+    "status": "final",
+    "value": 12.3,
+    "collected_date": "2026-02-10",
+    "analyte": "SYN-UREA"
+  },
+  {
+    "record_id": " rec-103 ",
+    "patient_id": "pat-002",
+    "status": "preliminary",
+    "value": 0.98,
+    "collected_date": "2026-02-11",
+    "analyte": "SYN-CREA"
+  },
+  {
+    "record_id": "REC 104",
+    "patient_id": "pat-002",
+    "status": "final",
+    "value": 42,
+    "collected_date": "2026-02-11",
+    "analyte": "SYN-GLU"
+  },
+  {
+    "record_id": "REC-105",
+    "status": "final",
+    "value": 7.7,
+    "collected_date": "2026-02-12",
+    "analyte": "SYN-NA"
+  },
+  {
+    "record_id": "REC-106",
+    "patient_id": "pat-003",
+    "status": "review",
+    "value": "n/a",
+    "collected_date": "2026-02-12",
+    "analyte": "SYN-K"
+  }
+]

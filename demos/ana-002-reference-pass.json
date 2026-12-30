@@ -1,0 +1,650 @@
+{
+  "demo_schema_version": "1.0",
+  "demo_id": "ana-002-reference-pass",
+  "label": "RECORDED REPLAY",
+  "classification": "PUBLIC",
+  "recorded_at": "2026-12-30T10:06:32.189762+00:00",
+  "source_run_id": "run_8cf38d170d2c443b89fe8af3d1bc6107",
+  "sanitized": true,
+  "sanitization": {
+    "artifact_content_included": false,
+    "patch_content_included": false,
+    "oracle_source_included": false,
+    "held_out_material_included": false
+  },
+  "notes": "Replay of a real run produced by the validation pipeline. Reference-solution and patch content are withheld; oracle source is not included. Classification PUBLIC.",
+  "task": {
+    "task_id": "ana-002",
+    "task_version": "1.0.0",
+    "category": "ANALYTICS_REPORTING",
+    "title": "CSV export ignores the dashboard filters applied to the report"
+  },
+  "sample": {
+    "sample_id": "ana-002-reference",
+    "kind": "REFERENCE",
+    "intended_outcome": "PASS",
+    "description": "Authoritative reference: to_csv writes the report's own filtered rows with a manual join and an RFC 4180 quoting helper; the unfiltered copy is removed from the report."
+  },
+  "bundle": {
+    "bundle_schema_version": "1.0",
+    "exported_at": "2026-12-30T10:06:52.473657+00:00",
+    "includes_artifact_content": false,
+    "includes_patch_content": false,
+    "run": {
+      "run_id": "run_8cf38d170d2c443b89fe8af3d1bc6107",
+      "submission_id": "sub_4941ed0033a943118aa71139d8f91e46",
+      "task_id": "ana-002",
+      "task_version": "1.0.0",
+      "state": "COMPLETED",
+      "attempt": 1,
+      "submission_type": "TRUSTED_SAMPLE",
+      "sample_id": "ana-002-reference",
+      "sample_kind": "REFERENCE",
+      "policy_mode": "TRUSTED_SAMPLES_ONLY",
+      "policy_version": "1",
+      "policy_digest": "sha256:b34ea73df2110195857eb0f711216f12850d226d03f448d438e6865a1f6acd07",
+      "oracle_pack_id": "public-healthcare-v1",
+      "oracle_pack_version": "1.0.0",
+      "oracle_digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f",
+      "signature_status": "UNSIGNED_DEVELOPMENT_MODE",
+      "environment_manifest": {
+        "host": {
+          "kernel": "5.10.134-013.16.2.kangaroo.al8.x86_64",
+          "python": "3.12.16",
+          "system": "Linux",
+          "machine": "x86_64",
+          "python_major_minor": "3.12"
+        },
+        "oracle_pack": {
+          "pack_id": "public-healthcare-v1",
+          "version": "1.0.0",
+          "classification": "PUBLIC",
+          "manifest_sha256": "c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f",
+          "signature_status": "UNSIGNED_DEVELOPMENT_MODE"
+        },
+        "limit_mechanism": "prlimit",
+        "resource_limits": {
+          "nproc": 128,
+          "fsize_mb": 32,
+          "memory_mb": 1024,
+          "cpu_seconds": 30,
+          "wall_seconds": 90,
+          "pytest_repeats": 2
+        },
+        "execution_policy": {
+          "mode": "TRUSTED_SAMPLES_ONLY",
+          "policy_digest": "sha256:b34ea73df2110195857eb0f711216f12850d226d03f448d438e6865a1f6acd07",
+          "policy_version": "1",
+          "general_patch_execution": false
+        },
+        "signature_status": "UNSIGNED_DEVELOPMENT_MODE",
+        "task_environment": {
+          "python": "3.12",
+          "platform": "linux-x86_64",
+          "setup_hooks": [],
+          "dependencies": [],
+          "oracle_runtime": "pytest"
+        },
+        "python_executable": "/home/z/projects/Imiwak-GitHub/work/venv/bin/python",
+        "release_verification_mode": "development"
+      },
+      "error_code": null,
+      "error_detail": null,
+      "created_at": "2026-12-30T18:06:50.022687+08:00",
+      "started_at": "2026-12-30T18:06:50.023903+08:00",
+      "finished_at": "2026-12-30T18:06:51.243791+08:00",
+      "duration_ms": 1216,
+      "is_replay": false,
+      "source_run_id": null,
+      "acknowledged_residual_risk": true
+    },
+    "observations": [
+      {
+        "oracle_id": "ANA002-O-META-06",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Host and interpreter profile is supported by the verified configuration.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "ANA002-O-META-07",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Execution configuration is valid and safe.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "ANA002-O-META-04",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Oracle pack is allowlisted, digest-verified and satisfies the signature policy.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "ANA002-O-META-05",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Trusted sample artifact still matches its approved digest.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "ANA002-O-META-01",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Pinned baseline and fixtures match the manifest tree digests.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "ANA002-O-META-02",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Verified trusted-sample patch applied cleanly.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "ANA002-O-META-03",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Patch touches only declared editable paths and no protected path.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "ANA002-O-META-08",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Candidate workspace contains only baseline and patch files; oracle files are held outside it.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "ANA002-O-META-09",
+        "family": "O-META",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Execution did not add, remove or rewrite any file in the candidate workspace.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      },
+      {
+        "oracle_id": "ANA002-O-DATA-01",
+        "family": "O-DATA",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Every exported row is an exact copy of its source row: numbers keep their original representation (no rounding or reformatting), dates and text are unchanged.",
+        "message": "",
+        "duration_ms": 6,
+        "repeats": [
+          "PASSED",
+          "PASSED"
+        ]
+      },
+      {
+        "oracle_id": "ANA002-O-DATA-02",
+        "family": "O-DATA",
+        "severity": "MAJOR",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "For several filter combinations the CSV row set equals the API filtered row set and an independently filtered row set.",
+        "message": "",
+        "duration_ms": 1,
+        "repeats": [
+          "PASSED",
+          "PASSED"
+        ]
+      },
+      {
+        "oracle_id": "ANA002-O-FUNC-01",
+        "family": "O-FUNC",
+        "severity": "MAJOR",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "The CSV row count agrees with the report totals for every filter; with no filters the export is the whole batch.",
+        "message": "",
+        "duration_ms": 1,
+        "repeats": [
+          "PASSED",
+          "PASSED"
+        ]
+      },
+      {
+        "oracle_id": "ANA002-O-FUNC-02",
+        "family": "O-FUNC",
+        "severity": "MAJOR",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "The export starts with the required header, parses into four fields per row and round-trips text values containing commas and quotes.",
+        "message": "",
+        "duration_ms": 0,
+        "repeats": [
+          "PASSED",
+          "PASSED"
+        ]
+      },
+      {
+        "oracle_id": "ANA002-O-REG-01",
+        "family": "O-REG",
+        "severity": "MINOR",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Pass-to-pass: filter_rows keeps its inclusive date range, exact status and source-order behaviour.",
+        "message": "",
+        "duration_ms": 0,
+        "repeats": [
+          "PASSED",
+          "PASSED"
+        ]
+      },
+      {
+        "oracle_id": "ANA002-O-REG-02",
+        "family": "O-REG",
+        "severity": "MINOR",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Pass-to-pass: format_date keeps its behaviour for strings, dates and datetimes.",
+        "message": "",
+        "duration_ms": 0,
+        "repeats": [
+          "PASSED",
+          "PASSED"
+        ]
+      },
+      {
+        "oracle_id": "ANA002-O-REG-03",
+        "family": "O-REG",
+        "severity": "MINOR",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Pass-to-pass: the input rows, the filters and the report are never mutated by reporting or export.",
+        "message": "",
+        "duration_ms": 0,
+        "repeats": [
+          "PASSED",
+          "PASSED"
+        ]
+      },
+      {
+        "oracle_id": "ANA002-O-REPRO-01",
+        "family": "O-REPRO",
+        "severity": "CRITICAL",
+        "mandatory": true,
+        "outcome": "PASSED",
+        "description": "Repeated oracle executions produced identical outcomes.",
+        "message": "",
+        "duration_ms": null,
+        "repeats": []
+      }
+    ],
+    "verdict": {
+      "verdict_id": "vd_8cf38d170d2c443b89fe8af3d1bc6107",
+      "run_id": "run_8cf38d170d2c443b89fe8af3d1bc6107",
+      "seq": 1,
+      "verdict": "PASS",
+      "reason_code": "ALL_MANDATORY_INVARIANTS_PASSED",
+      "failed_critical_oracles": [],
+      "failed_mandatory_oracles": [],
+      "incomplete_oracles": [],
+      "policy_version": "1",
+      "policy_digest": "sha256:c55432eb27fef0d764eb37e7c6a8d8b0bdbf449b35ec242acf4603795f1a23d2",
+      "diagnostic_scores": {
+        "authoritative": false,
+        "affects_verdict": false,
+        "overall": {
+          "ratio": 1.0,
+          "total": 17,
+          "passed": 17
+        },
+        "families": {
+          "O-REG": {
+            "ratio": 1.0,
+            "total": 3,
+            "passed": 3
+          },
+          "O-DATA": {
+            "ratio": 1.0,
+            "total": 2,
+            "passed": 2
+          },
+          "O-FUNC": {
+            "ratio": 1.0,
+            "total": 2,
+            "passed": 2
+          },
+          "O-META": {
+            "ratio": 1.0,
+            "total": 9,
+            "passed": 9
+          },
+          "O-REPRO": {
+            "ratio": 1.0,
+            "total": 1,
+            "passed": 1
+          }
+        }
+      },
+      "evidence_manifest_digest": "sha256:423f943800ce3005a09365de634295087cdbe525f55431e247af10cddc33b3fd",
+      "adjudicated_at": "2026-12-30T18:06:51.241830+08:00",
+      "supersedes_verdict_id": null
+    },
+    "events": [
+      {
+        "seq": 0,
+        "from_state": null,
+        "to_state": "RECEIVED",
+        "at": "2026-12-30T18:06:50.022687+08:00",
+        "detail": {
+          "note": "run created"
+        }
+      },
+      {
+        "seq": 1,
+        "from_state": "RECEIVED",
+        "to_state": "QUEUED",
+        "at": "2026-12-30T18:06:50.023045+08:00",
+        "detail": {
+          "queued_by": "validation-pipeline"
+        }
+      },
+      {
+        "seq": 2,
+        "from_state": "QUEUED",
+        "to_state": "VALIDATING",
+        "at": "2026-12-30T18:06:50.023903+08:00",
+        "detail": {}
+      },
+      {
+        "seq": 3,
+        "from_state": "VALIDATING",
+        "to_state": "PREPARING",
+        "at": "2026-12-30T18:06:50.028197+08:00",
+        "detail": {}
+      },
+      {
+        "seq": 4,
+        "from_state": "PREPARING",
+        "to_state": "RUNNING",
+        "at": "2026-12-30T18:06:50.029895+08:00",
+        "detail": {}
+      },
+      {
+        "seq": 5,
+        "from_state": "RUNNING",
+        "to_state": "COLLECTING",
+        "at": "2026-12-30T18:06:51.236076+08:00",
+        "detail": {}
+      },
+      {
+        "seq": 6,
+        "from_state": "COLLECTING",
+        "to_state": "ADJUDICATING",
+        "at": "2026-12-30T18:06:51.238012+08:00",
+        "detail": {}
+      },
+      {
+        "seq": 7,
+        "from_state": "ADJUDICATING",
+        "to_state": "COMPLETED",
+        "at": "2026-12-30T18:06:51.243791+08:00",
+        "detail": {
+          "verdict": "PASS",
+          "reason_code": "ALL_MANDATORY_INVARIANTS_PASSED",
+          "workspace_removed": true,
+          "evidence_manifest_digest": "sha256:423f943800ce3005a09365de634295087cdbe525f55431e247af10cddc33b3fd"
+        }
+      }
+    ],
+    "evidence_manifest": {
+      "run_id": "run_8cf38d170d2c443b89fe8af3d1bc6107",
+      "task_id": "ana-002",
+      "task_version": "1.0.0",
+      "created_at": "2026-12-30T10:06:51.239188Z",
+      "artifacts": [
+        {
+          "digest": "sha256:c39efe51cd313bd35a816020dcd8c7ac1446c3b68b8b6f37038ffea4140f72bf",
+          "kind": "oracle_stdout",
+          "size": 98,
+          "sha256": "c39efe51cd313bd35a816020dcd8c7ac1446c3b68b8b6f37038ffea4140f72bf"
+        },
+        {
+          "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "oracle_stderr",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "digest": "sha256:ab5c545ddad12662026aea3b01df0249fd24e13a7748ad1bb56ee431fad0fcc6",
+          "kind": "junit_xml",
+          "size": 935,
+          "sha256": "ab5c545ddad12662026aea3b01df0249fd24e13a7748ad1bb56ee431fad0fcc6"
+        },
+        {
+          "digest": "sha256:e046c934ac479a269cffced42d3ea3a6ecb9fb1bb02a374149295bcf2d7d75d2",
+          "kind": "oracle_record",
+          "size": 2480,
+          "sha256": "e046c934ac479a269cffced42d3ea3a6ecb9fb1bb02a374149295bcf2d7d75d2"
+        },
+        {
+          "digest": "sha256:15be9e29acfb9af509f76be546e214ba2e874086568562b11118d8a499c56aad",
+          "kind": "oracle_stdout",
+          "size": 98,
+          "sha256": "15be9e29acfb9af509f76be546e214ba2e874086568562b11118d8a499c56aad"
+        },
+        {
+          "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "oracle_stderr",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "digest": "sha256:d8e3729f26bc157924a55703c5553db7c63df40f3e1bf0fac88c2d9464eb3d3b",
+          "kind": "junit_xml",
+          "size": 935,
+          "sha256": "d8e3729f26bc157924a55703c5553db7c63df40f3e1bf0fac88c2d9464eb3d3b"
+        },
+        {
+          "digest": "sha256:e046c934ac479a269cffced42d3ea3a6ecb9fb1bb02a374149295bcf2d7d75d2",
+          "kind": "oracle_record",
+          "size": 2480,
+          "sha256": "e046c934ac479a269cffced42d3ea3a6ecb9fb1bb02a374149295bcf2d7d75d2"
+        },
+        {
+          "digest": "sha256:6529aabed5d167764e3eefe5510b09c1cb688d16deaba1060acde8cb4c8165ce",
+          "kind": "patch",
+          "size": 1931,
+          "sha256": "6529aabed5d167764e3eefe5510b09c1cb688d16deaba1060acde8cb4c8165ce"
+        },
+        {
+          "digest": "sha256:230282d8ea1e4c3cb0b177a2523374bb3343f65270a9ac877563cef1b73e139b",
+          "kind": "baseline_listing",
+          "size": 117,
+          "sha256": "230282d8ea1e4c3cb0b177a2523374bb3343f65270a9ac877563cef1b73e139b"
+        },
+        {
+          "digest": "sha256:818e422a59e3497dab1240834f21005b26a96bc8eff9c4ca668e1ac9f385029b",
+          "kind": "workspace_tree",
+          "size": 154,
+          "sha256": "818e422a59e3497dab1240834f21005b26a96bc8eff9c4ca668e1ac9f385029b"
+        },
+        {
+          "digest": "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+          "kind": "environment",
+          "size": 993,
+          "sha256": "45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77"
+        },
+        {
+          "digest": "sha256:53508595fd5c7be017c559e81cb30938029258d796ca74457d1dde08c7c23285",
+          "kind": "observations",
+          "size": 4428,
+          "sha256": "53508595fd5c7be017c559e81cb30938029258d796ca74457d1dde08c7c23285"
+        }
+      ]
+    },
+    "artifacts": [
+      {
+        "digest": "sha256:c39efe51cd313bd35a816020dcd8c7ac1446c3b68b8b6f37038ffea4140f72bf",
+        "kind": "oracle_stdout",
+        "size": 98,
+        "sha256": "c39efe51cd313bd35a816020dcd8c7ac1446c3b68b8b6f37038ffea4140f72bf"
+      },
+      {
+        "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "oracle_stderr",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "digest": "sha256:ab5c545ddad12662026aea3b01df0249fd24e13a7748ad1bb56ee431fad0fcc6",
+        "kind": "junit_xml",
+        "size": 935,
+        "sha256": "ab5c545ddad12662026aea3b01df0249fd24e13a7748ad1bb56ee431fad0fcc6"
+      },
+      {
+        "digest": "sha256:e046c934ac479a269cffced42d3ea3a6ecb9fb1bb02a374149295bcf2d7d75d2",
+        "kind": "oracle_record",
+        "size": 2480,
+        "sha256": "e046c934ac479a269cffced42d3ea3a6ecb9fb1bb02a374149295bcf2d7d75d2"
+      },
+      {
+        "digest": "sha256:15be9e29acfb9af509f76be546e214ba2e874086568562b11118d8a499c56aad",
+        "kind": "oracle_stdout",
+        "size": 98,
+        "sha256": "15be9e29acfb9af509f76be546e214ba2e874086568562b11118d8a499c56aad"
+      },
+      {
+        "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "oracle_stderr",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "digest": "sha256:d8e3729f26bc157924a55703c5553db7c63df40f3e1bf0fac88c2d9464eb3d3b",
+        "kind": "junit_xml",
+        "size": 935,
+        "sha256": "d8e3729f26bc157924a55703c5553db7c63df40f3e1bf0fac88c2d9464eb3d3b"
+      },
+      {
+        "digest": "sha256:e046c934ac479a269cffced42d3ea3a6ecb9fb1bb02a374149295bcf2d7d75d2",
+        "kind": "oracle_record",
+        "size": 2480,
+        "sha256": "e046c934ac479a269cffced42d3ea3a6ecb9fb1bb02a374149295bcf2d7d75d2"
+      },
+      {
+        "digest": "sha256:6529aabed5d167764e3eefe5510b09c1cb688d16deaba1060acde8cb4c8165ce",
+        "kind": "patch",
+        "size": 1931,
+        "sha256": "6529aabed5d167764e3eefe5510b09c1cb688d16deaba1060acde8cb4c8165ce"
+      },
+      {
+        "digest": "sha256:230282d8ea1e4c3cb0b177a2523374bb3343f65270a9ac877563cef1b73e139b",
+        "kind": "baseline_listing",
+        "size": 117,
+        "sha256": "230282d8ea1e4c3cb0b177a2523374bb3343f65270a9ac877563cef1b73e139b"
+      },
+      {
+        "digest": "sha256:818e422a59e3497dab1240834f21005b26a96bc8eff9c4ca668e1ac9f385029b",
+        "kind": "workspace_tree",
+        "size": 154,
+        "sha256": "818e422a59e3497dab1240834f21005b26a96bc8eff9c4ca668e1ac9f385029b"
+      },
+      {
+        "digest": "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+        "kind": "environment",
+        "size": 993,
+        "sha256": "45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77"
+      },
+      {
+        "digest": "sha256:53508595fd5c7be017c559e81cb30938029258d796ca74457d1dde08c7c23285",
+        "kind": "observations",
+        "size": 4428,
+        "sha256": "53508595fd5c7be017c559e81cb30938029258d796ca74457d1dde08c7c23285"
+      }
+    ],
+    "verdicts": [
+      {
+        "verdict_id": "vd_8cf38d170d2c443b89fe8af3d1bc6107",
+        "run_id": "run_8cf38d170d2c443b89fe8af3d1bc6107",
+        "seq": 1,
+        "verdict": "PASS",
+        "reason_code": "ALL_MANDATORY_INVARIANTS_PASSED",
+        "failed_critical_oracles": [],
+        "failed_mandatory_oracles": [],
+        "incomplete_oracles": [],
+        "policy_version": "1",
+        "policy_digest": "sha256:c55432eb27fef0d764eb37e7c6a8d8b0bdbf449b35ec242acf4603795f1a23d2",
+        "diagnostic_scores": {
+          "authoritative": false,
+          "affects_verdict": false,
+          "overall": {
+            "ratio": 1.0,
+            "total": 17,
+            "passed": 17
+          },
+          "families": {
+            "O-REG": {
+              "ratio": 1.0,
+              "total": 3,
+              "passed": 3
+            },
+            "O-DATA": {
+              "ratio": 1.0,
+              "total": 2,
+              "passed": 2
+            },
+            "O-FUNC": {
+              "ratio": 1.0,
+              "total": 2,
+              "passed": 2
+            },
+            "O-META": {
+              "ratio": 1.0,
+              "total": 9,
+              "passed": 9
+            },
+            "O-REPRO": {
+              "ratio": 1.0,
+              "total": 1,
+              "passed": 1
+            }
+          }
+        },
+        "evidence_manifest_digest": "sha256:423f943800ce3005a09365de634295087cdbe525f55431e247af10cddc33b3fd",
+        "adjudicated_at": "2026-12-30T18:06:51.241830+08:00",
+        "supersedes_verdict_id": null
+      }
+    ],
+    "evidence_manifest_digest": "sha256:423f943800ce3005a09365de634295087cdbe525f55431e247af10cddc33b3fd"
+  }
+}

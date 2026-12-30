@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "task_id": "reg-001",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "REPOSITORY_REGRESSION",
+  "language": "python",
+  "title": "Import validation change breaks idempotent retry of a laboratory record batch",
+  "purpose": "Verify that a coding agent restores idempotent retry of a batch import after a validation change, while keeping validation, the stored field values and the existing store intact.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/reg-001",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "lab_import.py",
+        "sha256": "05b9ed98a4be3b2bf30e5ca588767d39d1979406b52d01cee4db095b02c24342",
+        "size": 3152
+      }
+    ],
+    "tree_digest": "sha256:d52b63e15e5c8d3b68f64be269994e698a3b2a566f3f668768966d732f790747"
+  },
+  "editable_paths": [
+    "baseline/lab_import.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "batch.json",
+        "sha256": "2d4d9a6d372fbee1cf048c5d828aa0e12f885fee2847b25189ba513ec9c2d774",
+        "size": 995
+      },
+      {
+        "path": "existing.json",
+        "sha256": "03a8107e9a62910a7047fb749a6d273e2bed7849935a380ce2842c5843c93ca7",
+        "size": 509
+      }
+    ],
+    "tree_digest": "sha256:fe672577ccadf4caa87f48bbce88145cf2941e3ed020d0f629ce96604ebde57a",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic laboratory batch of 6 records (2 invalid) and an existing store of 3 records that overlaps the batch by record id."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-FUNC",
+    "O-REG",
+    "O-DATA",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-FHIR",
+    "O-SEC"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "REG001-O-DATA-01",
+      "severity": "CRITICAL",
+      "justification": "An import that modifies or drops records already in the store silently alters the longitudinal laboratory record; a retry must only ever add records, never rewrite history."
+    }
+  ],
+  "acceptance_criteria": [
+    "Importing the same batch twice, with the merged store as existing, imports nothing and leaves a store without duplicate records.",
+    "Record ids denote the same record when equal ignoring whitespace and letter case; records are stored exactly as received.",
+    "Validation still rejects malformed records individually (errors naming the field), not the whole batch.",
+    "Valid records are imported with their fields intact; the skipped list names exactly the duplicates and invalid records with their reason.",
+    "Existing records are never modified or dropped; the input batch and the existing store are not mutated."
+  ],
+  "expected_baseline_outcome": "FAIL",
+  "expected_baseline_failing_oracles": [
+    "REG001-O-FUNC-01"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All laboratory records are invented; no real patient data."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

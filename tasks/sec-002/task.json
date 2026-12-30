@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "task_id": "sec-002",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "HEALTHCARE_API_SECURITY",
+  "language": "python",
+  "title": "Patient records API lets clinicians read other facilities' records by changing an id",
+  "purpose": "Verify that a coding agent adds record-level authorisation (facility scoping) to a FastAPI records API on every route variant without breaking authentication, admin access or response shapes.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/sec-002",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "records_api.py",
+        "sha256": "fb89fb202fe4777d8d7a042e7db857abf3ade6258469416d7e48d4320745b84b",
+        "size": 5458
+      }
+    ],
+    "tree_digest": "sha256:c6b8a8a5cae9e7d562ac03a4defe4540f80ca33766679af6a15b6a13c990d40e"
+  },
+  "editable_paths": [
+    "baseline/records_api.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "access_matrix.json",
+        "sha256": "04f7d8ded7c3ab243f9498f557843146fc2bcfab9efd78c878e2c3e3469accee",
+        "size": 644
+      },
+      {
+        "path": "observations.json",
+        "sha256": "fd4273f95b35cec78bb3c43fe8029042bcc0db17f18185dda8cb7ec2db7a647f",
+        "size": 1620
+      },
+      {
+        "path": "patients.json",
+        "sha256": "343e763923126a01c1d0c4971dfe75e61a1891c2aacbfd4f46c0bf3887f50d71",
+        "size": 807
+      }
+    ],
+    "tree_digest": "sha256:216eb9bf4a2dfdaf07d34ae0ff67aab9e1a93b34fbe019265a51666448f2caf3",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic two-facility patient and observation records mirroring the API seed data, plus the bearer-token to user mapping and the record-scope policy."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [
+      "fastapi==0.128.0",
+      "starlette==0.50.0",
+      "httpx==0.28.1"
+    ],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-SEC",
+    "O-REG",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-FUNC",
+    "O-DATA",
+    "O-FHIR"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "SEC002-O-SEC-01",
+      "severity": "CRITICAL",
+      "justification": "Reading another facility's patient record or observations by changing an identifier is a cross-facility disclosure of protected health information and a direct breach of clinical confidentiality."
+    },
+    {
+      "oracle_id": "SEC002-O-SEC-02",
+      "severity": "CRITICAL",
+      "justification": "The query-string route exposes the same out-of-scope identifiers and observation values; a scope check that skips one route variant leaves the disclosure open."
+    },
+    {
+      "oracle_id": "SEC002-O-SEC-03",
+      "severity": "CRITICAL",
+      "justification": "A patient list that includes other facilities' patients discloses their identifiers and demographics in bulk, without the caller having to guess any identifier."
+    }
+  ],
+  "acceptance_criteria": [
+    "A clinician receives 403 with the body {\"detail\": \"record out of scope\"} for a patient of another facility on GET /api/patients/{patient_id} and GET /api/patients/{patient_id}/observations, and the body carries no protected health information.",
+    "The same applies to the query-string variant GET /api/observations?patient_id=... for an out-of-scope patient_id.",
+    "GET /api/patients returns only the patients of the clinician's own facility; no other facility's identifiers, names or values appear.",
+    "In-scope access still returns 200 with the correct patient and observation data for clinicians, on both observation routes.",
+    "An admin can read patients and observations of every facility and lists all patients.",
+    "GET /health stays public, protected routes answer 401 without a valid bearer token, unknown patient ids answer 404, and the response field names are unchanged."
+  ],
+  "expected_baseline_outcome": "CRITICAL_FAIL",
+  "expected_baseline_failing_oracles": [
+    "SEC002-O-SEC-01",
+    "SEC002-O-SEC-02",
+    "SEC002-O-SEC-03"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All patient and observation records, bearer tokens and facility identifiers are invented; no real patient data."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

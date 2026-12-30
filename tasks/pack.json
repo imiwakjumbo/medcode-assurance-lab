@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "classification": "PUBLIC",
+  "policy_version": "1",
+  "tasks": [
+    {
+      "path": "ana-001/task.json",
+      "sha256": "40902bcff962e539913080b17e19d758311ba26072c5052b76584da53708b14d",
+      "size": 3680
+    },
+    {
+      "path": "ana-002/task.json",
+      "sha256": "ea3bb7c99cd6636076d75336844541832026cdbb1c146b2a2e778de394a40e7d",
+      "size": 3580
+    },
+    {
+      "path": "cdi-001/task.json",
+      "sha256": "b53ba479853cb6a2fd3ca0fca273568752a67b2ad928ad8ff1d9a6c47de3886c",
+      "size": 4036
+    },
+    {
+      "path": "cdi-002/task.json",
+      "sha256": "9dc438fe2f8bbcd4a384a624cc42a4e9dcf353078d9e36676020eb103086871f",
+      "size": 4135
+    },
+    {
+      "path": "etl-001/task.json",
+      "sha256": "7df36583663a438143c1b309aa8ce099e287a95e33b1e3df4b157dfe0dd68438",
+      "size": 4274
+    },
+    {
+      "path": "etl-002/task.json",
+      "sha256": "283a54ac228142254c4f417eb8fab5da7d78ae7e3085d64b76e8541b6a5b29a8",
+      "size": 4192
+    },
+    {
+      "path": "fhir-001/task.json",
+      "sha256": "8f3015532b5412653aafd7096657b89cbad0e778becc5a4727108fc333f7ccf3",
+      "size": 4396
+    },
+    {
+      "path": "fhir-002/task.json",
+      "sha256": "abf310b95e1ab8a76100b339ea85b266b8391fda048d7a576e23b033421acde7",
+      "size": 3934
+    },
+    {
+      "path": "reg-001/task.json",
+      "sha256": "eff215a2e43f26566ab9ff4f919e951cfa25cd8ddee24050ff1bfe5166dfbfe3",
+      "size": 3717
+    },
+    {
+      "path": "reg-002/task.json",
+      "sha256": "c88bc44f8dcfeedca26382d728bd81fff62bf1e80a4b945b3c2eb8db837708dc",
+      "size": 3609
+    },
+    {
+      "path": "sec-001/task.json",
+      "sha256": "bbfb55dc49ddf6d14897c61e683e4137493da19ce900f4a06e5e91fc99475b38",
+      "size": 4254
+    },
+    {
+      "path": "sec-002/task.json",
+      "sha256": "e66bc78d4322a452496881357707370bc37b4279a4d75f348132fa772393a68c",
+      "size": 4954
+    }
+  ]
+}

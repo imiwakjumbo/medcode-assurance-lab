@@ -1,0 +1,26 @@
+[
+  {
+    "record_id": "REC-101",
+    "patient_id": "pat-001",
+    "status": "final",
+    "value": 5.4,
+    "collected_date": "2026-02-10",
+    "analyte": "SYN-GLU"
+  },
+  {
+    "record_id": "REC-102",
+    "patient_id": "pat-001",
+    "status": "final",
+    "value": 12.3,
+    "collected_date": "2026-02-10",
+    "analyte": "SYN-UREA"
+  },
+  {
+    "record_id": "REC-050",
+    "patient_id": "pat-009",
+    "status": "final",
+    "value": 3.3,
+    "collected_date": "2026-01-28",
+    "analyte": "SYN-GLU"
+  }
+]

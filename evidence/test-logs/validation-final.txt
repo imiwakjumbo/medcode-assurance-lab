@@ -1,0 +1,23 @@
+ana-001  ANALYTICS_REPORTING            VALIDATED   samples=4
+ana-002  ANALYTICS_REPORTING            VALIDATED   samples=4
+cdi-001  CLINICAL_DATA_INTEGRITY        VALIDATED   samples=4
+cdi-002  CLINICAL_DATA_INTEGRITY        VALIDATED   samples=4
+etl-001  LABORATORY_ETL                 VALIDATED   samples=4
+etl-002  LABORATORY_ETL                 VALIDATED   samples=4
+fhir-001 FHIR_R4_INTEROPERABILITY       VALIDATED   samples=4
+fhir-002 FHIR_R4_INTEROPERABILITY       VALIDATED   samples=4
+reg-001  REPOSITORY_REGRESSION          VALIDATED   samples=4
+reg-002  REPOSITORY_REGRESSION          VALIDATED   samples=4
+sec-001  HEALTHCARE_API_SECURITY        VALIDATED   samples=4
+sec-002  HEALTHCARE_API_SECURITY        VALIDATED   samples=4
+{
+  "tasks_considered": 12,
+  "validated_tasks": 12,
+  "quarantined_tasks": 0,
+  "gate": {
+    "requires_total": 12,
+    "requires_per_category": 2,
+    "categories": 6,
+    "met": true
+  }
+}

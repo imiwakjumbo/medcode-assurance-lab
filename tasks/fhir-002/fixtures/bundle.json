@@ -1,0 +1,254 @@
+{
+  "resourceType": "Bundle",
+  "id": "syn-bundle-001",
+  "type": "searchset",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Patient/pat-7001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-7001",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/synthetic-mrn",
+            "value": "MRN-7001"
+          }
+        ],
+        "name": [
+          {
+            "given": [
+              "Jon"
+            ],
+            "family": "Smith"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1980-04-01",
+        "extension": [
+          {
+            "url": "http://example.org/fhir/synthetic-facility",
+            "valueString": "fac-alpha"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-7001-gluc",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-7001-gluc",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-7001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-GLU",
+              "display": "Glucose in serum"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-03-02T07:00:00Z",
+        "valueQuantity": {
+          "value": 5.1234567891,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-7002-hgb",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-7002-hgb",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-7001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-HGB",
+              "display": "Hemoglobin in blood"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-03-02T07:00:00Z",
+        "valueQuantity": {
+          "value": 13.456789,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-7003-crea",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-7003-crea",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-7001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-CREA",
+              "display": "Creatinine in serum"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-03-02T07:00:00Z",
+        "valueQuantity": {
+          "value": 0.9123,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-7004-a1c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-7004-a1c",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-7001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-A1C",
+              "display": "Hemoglobin A1c in blood"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-03-02T07:00:00Z",
+        "valueQuantity": {
+          "value": 6.5,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DiagnosticReport/rep-7001",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "rep-7001",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-7001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-PANEL",
+              "display": "Synthetic metabolic panel"
+            }
+          ]
+        },
+        "issued": "2026-01-15T09:00:00Z",
+        "result": [
+          {
+            "reference": "Observation/obs-7001-gluc"
+          },
+          {
+            "reference": "Observation/obs-7002-hgb"
+          },
+          {
+            "reference": "Observation/obs-7003-crea"
+          },
+          {
+            "reference": "Observation/obs-7004-a1c"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-7005-alt",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-7005-alt",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-7001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-ALT",
+              "display": "Alanine aminotransferase in serum"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-03-02T07:30:00Z",
+        "valueQuantity": {
+          "value": 34.567,
+          "unit": "U/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "U/L"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-7006-wbc",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-7006-wbc",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pat-7001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-WBC",
+              "display": "Leukocytes in blood"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-03-02T08:00:00Z",
+        "valueQuantity": {
+          "value": 5.25,
+          "unit": "10*3/uL",
+          "system": "http://unitsofmeasure.org",
+          "code": "10*3/uL"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-7007-k",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-7007-k",
+        "status": "cancelled",
+        "subject": {
+          "reference": "Patient/pat-7001"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/synthetic-lab-codes",
+              "code": "SYN-K",
+              "display": "Potassium in serum"
+            }
+          ]
+        },
+        "effectiveDateTime": "2026-03-02T08:00:00Z"
+      }
+    }
+  ]
+}

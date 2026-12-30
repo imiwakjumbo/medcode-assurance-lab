@@ -1,0 +1,62 @@
+[
+  {
+    "id": "obs-a1-hgb",
+    "patientId": "pat-a1",
+    "code": "SYN-HGB",
+    "system": "http://example.org/fhir/synthetic-lab-codes",
+    "display": "Hemoglobin in blood",
+    "value": 13.6,
+    "unit": "g/dL",
+    "effectiveDateTime": "2026-01-15T08:30:00Z"
+  },
+  {
+    "id": "obs-a1-crea",
+    "patientId": "pat-a1",
+    "code": "SYN-CREA",
+    "system": "http://example.org/fhir/synthetic-lab-codes",
+    "display": "Creatinine in serum",
+    "value": 0.9,
+    "unit": "mg/dL",
+    "effectiveDateTime": "2026-01-15T08:35:00Z"
+  },
+  {
+    "id": "obs-a2-hgb",
+    "patientId": "pat-a2",
+    "code": "SYN-HGB",
+    "system": "http://example.org/fhir/synthetic-lab-codes",
+    "display": "Hemoglobin in blood",
+    "value": 11.2,
+    "unit": "g/dL",
+    "effectiveDateTime": "2026-01-15T09:10:00Z"
+  },
+  {
+    "id": "obs-b1-hgb",
+    "patientId": "pat-b1",
+    "code": "SYN-HGB",
+    "system": "http://example.org/fhir/synthetic-lab-codes",
+    "display": "Hemoglobin in blood",
+    "value": 15.9,
+    "unit": "g/dL",
+    "effectiveDateTime": "2026-01-15T10:05:00Z"
+  },
+  {
+    "id": "obs-b1-crea",
+    "patientId": "pat-b1",
+    "code": "SYN-CREA",
+    "system": "http://example.org/fhir/synthetic-lab-codes",
+    "display": "Creatinine in serum",
+    "value": 1.4,
+    "unit": "mg/dL",
+    "effectiveDateTime": "2026-01-15T10:10:00Z"
+  },
+  {
+    "id": "obs-b2-gluc",
+    "patientId": "pat-b2",
+    "code": "SYN-GLU",
+    "system": "http://example.org/fhir/synthetic-lab-codes",
+    "display": "Glucose in serum",
+    "value": 6.1,
+    "unit": "mmol/L",
+    "effectiveDateTime": "2026-01-15T11:40:00Z"
+  }
+]

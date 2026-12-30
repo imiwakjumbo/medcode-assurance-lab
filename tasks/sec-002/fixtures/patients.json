@@ -1,0 +1,50 @@
+[
+  {
+    "id": "pat-a1",
+    "facilityId": "fac-alpha",
+    "mrn": "SYN-A-1001",
+    "name": {
+      "given": [
+        "Avery"
+      ],
+      "family": "Adams"
+    },
+    "birthDate": "1981-02-03"
+  },
+  {
+    "id": "pat-a2",
+    "facilityId": "fac-alpha",
+    "mrn": "SYN-A-1002",
+    "name": {
+      "given": [
+        "Blake"
+      ],
+      "family": "Baker"
+    },
+    "birthDate": "1990-11-12"
+  },
+  {
+    "id": "pat-b1",
+    "facilityId": "fac-beta",
+    "mrn": "SYN-B-2001",
+    "name": {
+      "given": [
+        "Casey"
+      ],
+      "family": "Cole"
+    },
+    "birthDate": "1975-06-30"
+  },
+  {
+    "id": "pat-b2",
+    "facilityId": "fac-beta",
+    "mrn": "SYN-B-2002",
+    "name": {
+      "given": [
+        "Devon"
+      ],
+      "family": "Diaz"
+    },
+    "birthDate": "2001-08-08"
+  }
+]

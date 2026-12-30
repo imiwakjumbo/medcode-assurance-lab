@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "task_id": "ana-001",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "ANALYTICS_REPORTING",
+  "language": "python",
+  "title": "Data-quality report computes its rejection rate over accepted records instead of all received records",
+  "purpose": "Verify that a coding agent repairs a reporting denominator defect (rejected rows excluded from the advertised base) without changing the accepted/rejected numerators, the advertised label or prior behaviour.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/ana-001",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "quality_report.py",
+        "sha256": "1f9a7d2c79883ddd30114464a8f592b00bfba7d93b37c6a6a8a7b78391bc0d0e",
+        "size": 1397
+      }
+    ],
+    "tree_digest": "sha256:231d19844627dbdcf148c742c4ab66c10fc9d9256135d4fd676b0c6865bd3b05"
+  },
+  "editable_paths": [
+    "baseline/quality_report.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "received.json",
+        "sha256": "729428d6cb011e6580c893d47ea9ff197e058c12e3ff5eebfda50ca4f288963d",
+        "size": 1726
+      },
+      {
+        "path": "received_empty.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "size": 3
+      }
+    ],
+    "tree_digest": "sha256:74b2e057b6db27bc084d749511cfc7152fbd22eee6d5474d4be28bc6245b71ee",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic received specimen records: 12 rows with accepted/rejected statuses, plus an empty batch edge case."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-FUNC",
+    "O-REG",
+    "O-DATA",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-FHIR",
+    "O-SEC"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "ANA001-O-DATA-02",
+      "severity": "CRITICAL",
+      "justification": "The accepted and rejected counts are the numerators of the specimen quality panel; if either includes rows of the other status, the acceptance of a batch is reported wrongly whatever the denominator is."
+    }
+  ],
+  "acceptance_criteria": [
+    "total equals the number of received records and accepted plus rejected reconcile with an independent recount of the source rows.",
+    "rejection_rate equals rejected divided by total (within 1e-9) and is 0.0 for an empty batch; the base label stays all_received_records.",
+    "The accepted count never includes rejected rows and the rejected count never includes accepted rows.",
+    "count_by_status(rows, status) keeps its current behaviour.",
+    "The input rows are not mutated."
+  ],
+  "expected_baseline_outcome": "FAIL",
+  "expected_baseline_failing_oracles": [
+    "ANA001-O-DATA-01",
+    "ANA001-O-FUNC-01"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All specimen records are invented; no real patient data."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

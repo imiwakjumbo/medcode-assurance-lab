@@ -1,0 +1,13 @@
+{
+  "os": "Linux-5.10.134-013.16.2.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+  "kernel": "5.10.134-013.16.2.kangaroo.al8.x86_64",
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "postgresql": "17.12 (Debian 17.12-0+deb13u1), root-free local binaries",
+  "docker": "NOT AVAILABLE in this sandbox (clean-machine Docker gate UNMET)",
+  "cpu": "2 vCPU",
+  "memory": "8.1 GiB",
+  "node": "v24.24.0",
+  "next": "16.5.3",
+  "postgres_local_port": 55432
+}

@@ -1,0 +1,88 @@
+name: ci
+
+# Platform verification only. This workflow NEVER executes benchmark submissions: it runs the
+# project's own test suite against its own code and public task pack. Oracle packs and trusted
+# samples are protected artifacts and are not available in CI, so integration tests that need
+# them are skipped automatically (tests/conftest.py).
+#
+# NOTE: GitHub Actions is disabled on this repository until the operator approves hosted CI
+# (see docs/release-verification.md). Enabling it consumes Actions minutes.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests (Python 3.12, PostgreSQL 17)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      MEDCODE_TEST_PG_ADMIN_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Static checks on the public task pack (non-executing)
+        run: |
+          medcode version
+          medcode tasks list
+          for t in tasks/*/; do medcode tasks validate "$t" >/dev/null; done
+          medcode release verify && exit 1 || test $? -eq 3   # expected BLOCKED until a signing mechanism is approved
+      - name: Tests
+        run: pytest tests -o addopts="" -q --junitxml=backend-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-junit
+          path: backend-junit.xml
+
+  dashboard:
+    name: Dashboard (typecheck, Jest, build)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  docker-build:
+    name: Docker images build (no execution)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.api -t medcode-api:ci .
+      - run: docker build -f Dockerfile.dashboard -t medcode-dashboard:ci .

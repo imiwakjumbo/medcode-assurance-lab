@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-12-30T10:08:44.883620+00:00",
+  "release_verification_mode": "development",
+  "signature_status": "UNSIGNED_DEVELOPMENT_MODE",
+  "repeats": 2,
+  "tasks_considered": 12,
+  "validated_tasks": 12,
+  "quarantined_tasks": 0,
+  "by_category": {
+    "ANALYTICS_REPORTING": {
+      "validated": 2,
+      "quarantined": 0
+    },
+    "CLINICAL_DATA_INTEGRITY": {
+      "validated": 2,
+      "quarantined": 0
+    },
+    "FHIR_R4_INTEROPERABILITY": {
+      "validated": 2,
+      "quarantined": 0
+    },
+    "HEALTHCARE_API_SECURITY": {
+      "validated": 2,
+      "quarantined": 0
+    },
+    "LABORATORY_ETL": {
+      "validated": 2,
+      "quarantined": 0
+    },
+    "REPOSITORY_REGRESSION": {
+      "validated": 2,
+      "quarantined": 0
+    }
+  },
+  "gate": {
+    "requires_total": 12,
+    "requires_per_category": 2,
+    "categories": 6,
+    "met": true
+  },
+  "tasks": [
+    {
+      "task_id": "ana-001",
+      "category": "ANALYTICS_REPORTING",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "ana-002",
+      "category": "ANALYTICS_REPORTING",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "cdi-001",
+      "category": "CLINICAL_DATA_INTEGRITY",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "cdi-002",
+      "category": "CLINICAL_DATA_INTEGRITY",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "etl-001",
+      "category": "LABORATORY_ETL",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "etl-002",
+      "category": "LABORATORY_ETL",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "fhir-001",
+      "category": "FHIR_R4_INTEROPERABILITY",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "fhir-002",
+      "category": "FHIR_R4_INTEROPERABILITY",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "reg-001",
+      "category": "REPOSITORY_REGRESSION",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "reg-002",
+      "category": "REPOSITORY_REGRESSION",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "sec-001",
+      "category": "HEALTHCARE_API_SECURITY",
+      "status": "VALIDATED",
+      "problems": []
+    },
+    {
+      "task_id": "sec-002",
+      "category": "HEALTHCARE_API_SECURITY",
+      "status": "VALIDATED",
+      "problems": []
+    }
+  ],
+  "note": "Counts reflect actual executed runs recorded in evidence/task-validation/*.validation.json. Runs were produced in digest-only development mode because no signing mechanism is approved."
+}

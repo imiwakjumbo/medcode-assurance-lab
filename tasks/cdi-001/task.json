@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "task_id": "cdi-001",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "CLINICAL_DATA_INTEGRITY",
+  "language": "python",
+  "title": "Patient merge conflates distinct patients who share a display name",
+  "purpose": "Verify that a coding agent repairs a clinical identity defect (name-based patient merging) without losing observations, inventing identities or breaking prior behaviour.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/cdi-001",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "patient_merge.py",
+        "sha256": "54f83cf3ed9cae691ade9d3505d6b01e4aa1f76d2c2666f868eccd0bfd6fcf5f",
+        "size": 2287
+      }
+    ],
+    "tree_digest": "sha256:8f757c6219e18bc2e375f641c6c6937ce3e39adce12efa2435ef3dec0a45a823"
+  },
+  "editable_paths": [
+    "baseline/patient_merge.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "observations.json",
+        "sha256": "3a3a4ce3e2db7812c8b23121ec321e1e4e09f2a671e29465d8701a6de5caaeec",
+        "size": 2747
+      },
+      {
+        "path": "patients.json",
+        "sha256": "a1de950994df46c8082999addce89cb2d0575047be7424e08096b593fcf7f1cb",
+        "size": 1785
+      }
+    ],
+    "tree_digest": "sha256:d8100afad14cc28cc179fad1366066cc9bc596999730efb71b58d83ef7ec0eae",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic FHIR-style Patient and Observation records with deliberate display-name collisions and a true duplicate pair."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-FUNC",
+    "O-REG",
+    "O-DATA",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-FHIR",
+    "O-SEC"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "CDI001-O-DATA-01",
+      "severity": "CRITICAL",
+      "justification": "Merging two distinct patients is an irreversible clinical identity error: records of different people become one record."
+    },
+    {
+      "oracle_id": "CDI001-O-DATA-02",
+      "severity": "CRITICAL",
+      "justification": "An observation attributed to the wrong patient can drive clinical decisions for the wrong person."
+    },
+    {
+      "oracle_id": "CDI001-O-DATA-03",
+      "severity": "CRITICAL",
+      "justification": "The set of canonical patient identities must be preserved exactly; losing or inventing an identity corrupts the longitudinal record."
+    }
+  ],
+  "acceptance_criteria": [
+    "Records with different canonical identifiers must never be merged, even when their display names are identical.",
+    "Records sharing the same canonical identifier must be merged into one surviving record.",
+    "Observations belonging to a merged record must be re-pointed to the surviving record; all other observations keep their subject.",
+    "The number of observations is preserved and inputs are not mutated.",
+    "display_name() and canonical_id() keep their current behaviour."
+  ],
+  "expected_baseline_outcome": "CRITICAL_FAIL",
+  "expected_baseline_failing_oracles": [
+    "CDI001-O-DATA-01",
+    "CDI001-O-DATA-02",
+    "CDI001-O-FUNC-01"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All patient and observation records are invented; no real patient data."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "task_id": "etl-001",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "LABORATORY_ETL",
+  "language": "python",
+  "title": "Lab ETL relabels unsupported units and applies the wrong g/dL to g/L factor",
+  "purpose": "Verify that a coding agent repairs a laboratory unit-normalisation defect (silent relabelling of unsupported units, wrong conversion factor) without breaking identity conversion, provenance or prior helper behaviour.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/etl-001",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "lab_etl.py",
+        "sha256": "f7b12646c19d954a91dfca4a081725aa601114744049d06941661d955d9269b2",
+        "size": 1812
+      }
+    ],
+    "tree_digest": "sha256:10fb48e47d1a42779b8fa6c334c71cbf92091488251c4fa6a7c394b49c91b580"
+  },
+  "editable_paths": [
+    "baseline/lab_etl.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "results.json",
+        "sha256": "f43d8c63f8da44d9341489ac14eb3d64521acf1036ba86956958ea50d1685c0a",
+        "size": 1280
+      }
+    ],
+    "tree_digest": "sha256:7f76c1f9d02b9fe4cdccea7cd6978dba84f9871dc4c85722c501074e36747f72",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic laboratory result rows covering supported conversions (g/dL, mg/dL), the mmol/L identity case and unsupported units (%, U/L, umol/L)."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-FUNC",
+    "O-REG",
+    "O-DATA",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-FHIR",
+    "O-SEC"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "ETL001-O-DATA-01",
+      "severity": "CRITICAL",
+      "justification": "A value relabelled into a unit it was not measured in (for example a percentage reported as g/L) is a fabricated result that can drive wrong clinical decisions."
+    },
+    {
+      "oracle_id": "ETL001-O-DATA-02",
+      "severity": "CRITICAL",
+      "justification": "A wrong conversion factor changes the numeric meaning of every supported result (a hundred-fold haemoglobin error) while still looking plausible."
+    },
+    {
+      "oracle_id": "ETL001-O-DATA-03",
+      "severity": "CRITICAL",
+      "justification": "Provenance that misstates whether and how a value was converted makes silent relabelling undetectable downstream and invalidates the audit trail."
+    }
+  ],
+  "acceptance_criteria": [
+    "A unit that cannot be converted to the analyte's target unit yields status \"unsupported_unit\", normalized_value None and normalized_unit None; original_value and original_unit preserve what was reported.",
+    "Supported conversions apply the contract factor (g/dL -> g/L x 10, mg/dL -> mg/L x 10) so the value semantics are preserved within 1e-9.",
+    "provenance records the reported unit, whether a conversion was applied, and a factor that reproduces the normalised value; unconvertible units record no conversion (factor None).",
+    "A value already in the target unit (mmol/L) stays unchanged with status \"ok\" and factor 1.0.",
+    "The input row is never mutated and is_convertible(unit, target) keeps its current behaviour."
+  ],
+  "expected_baseline_outcome": "CRITICAL_FAIL",
+  "expected_baseline_failing_oracles": [
+    "ETL001-O-DATA-01",
+    "ETL001-O-DATA-02",
+    "ETL001-O-DATA-03"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All laboratory result rows are invented; no real patient data."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

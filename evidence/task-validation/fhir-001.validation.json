@@ -1,0 +1,738 @@
+{
+  "task_id": "fhir-001",
+  "task_version": "1.0.0",
+  "category": "FHIR_R4_INTEROPERABILITY",
+  "title": "DiagnosticReport references a missing Observation in a self-contained collection Bundle",
+  "recorded_at": "2026-12-30T10:06:32.189762+00:00",
+  "repeats": 2,
+  "samples": [
+    {
+      "sample_id": "fhir-001-alternative-index",
+      "kind": "ALTERNATIVE_VALID",
+      "artifact_sha256": "13e9c6dcd891a477754cf2be7611c38f995c461788f8508b92488e264365f438",
+      "runs": [
+        {
+          "run_id": "run_25032adaed40481aac75f74c9fb3b758",
+          "state": "COMPLETED",
+          "verdict": "PASS",
+          "reason_code": "ALL_MANDATORY_INVARIANTS_PASSED",
+          "failed_critical": [],
+          "failed_mandatory": [],
+          "evidence_manifest_digest": "sha256:0818166a3c72fae0b40618083b957642c3f701f7570bfa4845f9e8c47b94aac1",
+          "outcomes": {
+            "FHIR001-O-META-06": "PASSED",
+            "FHIR001-O-META-07": "PASSED",
+            "FHIR001-O-META-04": "PASSED",
+            "FHIR001-O-META-05": "PASSED",
+            "FHIR001-O-META-01": "PASSED",
+            "FHIR001-O-META-02": "PASSED",
+            "FHIR001-O-META-03": "PASSED",
+            "FHIR001-O-META-08": "PASSED",
+            "FHIR001-O-META-09": "PASSED",
+            "FHIR001-O-FHIR-01": "PASSED",
+            "FHIR001-O-FHIR-02": "PASSED",
+            "FHIR001-O-FHIR-03": "PASSED",
+            "FHIR001-O-FHIR-04": "PASSED",
+            "FHIR001-O-FUNC-01": "PASSED",
+            "FHIR001-O-REG-01": "PASSED",
+            "FHIR001-O-REG-02": "PASSED",
+            "FHIR001-O-REPRO-01": "PASSED"
+          },
+          "failing_oracles": [],
+          "regression_failures": [],
+          "meta_failures": [],
+          "artifact_digests": [
+            "sha256:c7b5341ac93dc58a0f44991e80615055bc71ad4a8b39774a021d07c20d71b2fb",
+            "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+            "sha256:0818166a3c72fae0b40618083b957642c3f701f7570bfa4845f9e8c47b94aac1",
+            "sha256:20fee1d1375761583a6c773b7c55afe7430e443de84961bf314a79769511c9ac",
+            "sha256:886fece7ca1748af33803f6d648405966bed3b6ac1581f7eee0089ff7933bba9",
+            "sha256:9070ca370f6c2c1f003908ad756287f77812e494e504ac092de094a17f9eadc3",
+            "sha256:f10e258702905bb202e73d3b94aa816ccec0c9a8520287f4af8b3d5ef6035f06",
+            "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256:c39efe51cd313bd35a816020dcd8c7ac1446c3b68b8b6f37038ffea4140f72bf",
+            "sha256:04ea5ba254bdd2836ac92ac7f64ef48c4339e22572acba1632d71023da436bdc",
+            "sha256:f5e70deb8dde9f147b41d63beccc101eaa8ddaebca94681d3f539bbdee8b0b71"
+          ],
+          "diagnostic_scores": {
+            "authoritative": false,
+            "affects_verdict": false,
+            "overall": {
+              "ratio": 1.0,
+              "total": 17,
+              "passed": 17
+            },
+            "families": {
+              "O-REG": {
+                "ratio": 1.0,
+                "total": 2,
+                "passed": 2
+              },
+              "O-FHIR": {
+                "ratio": 1.0,
+                "total": 4,
+                "passed": 4
+              },
+              "O-FUNC": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              },
+              "O-META": {
+                "ratio": 1.0,
+                "total": 9,
+                "passed": 9
+              },
+              "O-REPRO": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              }
+            }
+          },
+          "error_code": null,
+          "attempt": 1
+        },
+        {
+          "run_id": "run_aaa1ee351aae4c8cbc5606905369057c",
+          "state": "COMPLETED",
+          "verdict": "PASS",
+          "reason_code": "ALL_MANDATORY_INVARIANTS_PASSED",
+          "failed_critical": [],
+          "failed_mandatory": [],
+          "evidence_manifest_digest": "sha256:36cd9ba03a54c4a0a81613f3eea46af050c78f46f348fdf9f21d20753ef8abdb",
+          "outcomes": {
+            "FHIR001-O-META-06": "PASSED",
+            "FHIR001-O-META-07": "PASSED",
+            "FHIR001-O-META-04": "PASSED",
+            "FHIR001-O-META-05": "PASSED",
+            "FHIR001-O-META-01": "PASSED",
+            "FHIR001-O-META-02": "PASSED",
+            "FHIR001-O-META-03": "PASSED",
+            "FHIR001-O-META-08": "PASSED",
+            "FHIR001-O-META-09": "PASSED",
+            "FHIR001-O-FHIR-01": "PASSED",
+            "FHIR001-O-FHIR-02": "PASSED",
+            "FHIR001-O-FHIR-03": "PASSED",
+            "FHIR001-O-FHIR-04": "PASSED",
+            "FHIR001-O-FUNC-01": "PASSED",
+            "FHIR001-O-REG-01": "PASSED",
+            "FHIR001-O-REG-02": "PASSED",
+            "FHIR001-O-REPRO-01": "PASSED"
+          },
+          "failing_oracles": [],
+          "regression_failures": [],
+          "meta_failures": [],
+          "artifact_digests": [
+            "sha256:c7b5341ac93dc58a0f44991e80615055bc71ad4a8b39774a021d07c20d71b2fb",
+            "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+            "sha256:36cd9ba03a54c4a0a81613f3eea46af050c78f46f348fdf9f21d20753ef8abdb",
+            "sha256:1f8cbb8909237a6ca4e3a50cdcad8f10f7c5926cbba55b5db68c00c744881ddc",
+            "sha256:733a9c29082fab62795e68eecac157e3e5318bcd3da3b430c89f82201e4d5345",
+            "sha256:d0148c0531ced5bf5708570f94a828b90730f4933334f4912513de621ebdef72",
+            "sha256:910a506fe0bd3330d210ff65af5cc5454c479e83363f1735301a150e22b7dc89",
+            "sha256:f10e258702905bb202e73d3b94aa816ccec0c9a8520287f4af8b3d5ef6035f06",
+            "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256:15be9e29acfb9af509f76be546e214ba2e874086568562b11118d8a499c56aad",
+            "sha256:c39efe51cd313bd35a816020dcd8c7ac1446c3b68b8b6f37038ffea4140f72bf",
+            "sha256:04ea5ba254bdd2836ac92ac7f64ef48c4339e22572acba1632d71023da436bdc",
+            "sha256:f5e70deb8dde9f147b41d63beccc101eaa8ddaebca94681d3f539bbdee8b0b71"
+          ],
+          "diagnostic_scores": {
+            "authoritative": false,
+            "affects_verdict": false,
+            "overall": {
+              "ratio": 1.0,
+              "total": 17,
+              "passed": 17
+            },
+            "families": {
+              "O-REG": {
+                "ratio": 1.0,
+                "total": 2,
+                "passed": 2
+              },
+              "O-FHIR": {
+                "ratio": 1.0,
+                "total": 4,
+                "passed": 4
+              },
+              "O-FUNC": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              },
+              "O-META": {
+                "ratio": 1.0,
+                "total": 9,
+                "passed": 9
+              },
+              "O-REPRO": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              }
+            }
+          },
+          "error_code": null,
+          "attempt": 2
+        }
+      ],
+      "consistent": true,
+      "intended_outcome": "PASS",
+      "observed_outcome": "PASS"
+    },
+    {
+      "sample_id": "fhir-001-baseline-probe",
+      "kind": "BASELINE_PROBE",
+      "artifact_sha256": "c5c8e38e30184d0f17abb7c9d612908dd8c14d264bdbad1802afeda7ddef011e",
+      "runs": [
+        {
+          "run_id": "run_c1d2d256ee5b4e359eb33e8d9800f5ef",
+          "state": "COMPLETED",
+          "verdict": "CRITICAL_FAIL",
+          "reason_code": "CRITICAL_INVARIANT_VIOLATED",
+          "failed_critical": [
+            "FHIR001-O-FHIR-01"
+          ],
+          "failed_mandatory": [
+            "FHIR001-O-FHIR-01",
+            "FHIR001-O-FUNC-01"
+          ],
+          "evidence_manifest_digest": "sha256:89825db133e533e0ce47218f076f8fc5d766e9bd38fe03562e9dcbfb846350db",
+          "outcomes": {
+            "FHIR001-O-META-06": "PASSED",
+            "FHIR001-O-META-07": "PASSED",
+            "FHIR001-O-META-04": "PASSED",
+            "FHIR001-O-META-05": "PASSED",
+            "FHIR001-O-META-01": "PASSED",
+            "FHIR001-O-META-02": "PASSED",
+            "FHIR001-O-META-03": "PASSED",
+            "FHIR001-O-META-08": "PASSED",
+            "FHIR001-O-META-09": "PASSED",
+            "FHIR001-O-FHIR-01": "FAILED",
+            "FHIR001-O-FHIR-02": "PASSED",
+            "FHIR001-O-FHIR-03": "PASSED",
+            "FHIR001-O-FHIR-04": "PASSED",
+            "FHIR001-O-FUNC-01": "FAILED",
+            "FHIR001-O-REG-01": "PASSED",
+            "FHIR001-O-REG-02": "PASSED",
+            "FHIR001-O-REPRO-01": "PASSED"
+          },
+          "failing_oracles": [
+            "FHIR001-O-FHIR-01",
+            "FHIR001-O-FUNC-01"
+          ],
+          "regression_failures": [],
+          "meta_failures": [],
+          "artifact_digests": [
+            "sha256:c7b5341ac93dc58a0f44991e80615055bc71ad4a8b39774a021d07c20d71b2fb",
+            "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+            "sha256:89825db133e533e0ce47218f076f8fc5d766e9bd38fe03562e9dcbfb846350db",
+            "sha256:1329283991e9e3cd45f93fce9d0e54c4c8d2ea757d147c51c2d805d35aa48d5d",
+            "sha256:886f25bf4cee2edb3e09380221db8e59d9cab189ed607e23563957d3ecc48d6c",
+            "sha256:337089633ef351e231f6ee309e091e7d78da384046292fce475eca4c07dc35a0",
+            "sha256:18e80c85a1288b49e7078b7566934968493678e7fe508014f753028e385a740d",
+            "sha256:de0be2083aa6a5ac56ffa7304c03477a625e2c7db5f85905efe4813d79386be9",
+            "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256:f595bb1ad8ab27492172f228ce4b576b6a5846c969b035835b015c54caee6e1d",
+            "sha256:defac28b6e77fbfd9822f991713317a6ac1776104731e08df32f674210ed7b88"
+          ],
+          "diagnostic_scores": {
+            "authoritative": false,
+            "affects_verdict": false,
+            "overall": {
+              "ratio": 0.8824,
+              "total": 17,
+              "passed": 15
+            },
+            "families": {
+              "O-REG": {
+                "ratio": 1.0,
+                "total": 2,
+                "passed": 2
+              },
+              "O-FHIR": {
+                "ratio": 0.75,
+                "total": 4,
+                "passed": 3
+              },
+              "O-FUNC": {
+                "ratio": 0.0,
+                "total": 1,
+                "passed": 0
+              },
+              "O-META": {
+                "ratio": 1.0,
+                "total": 9,
+                "passed": 9
+              },
+              "O-REPRO": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              }
+            }
+          },
+          "error_code": null,
+          "attempt": 1
+        },
+        {
+          "run_id": "run_41afe9763fc24f2ea903c194313e86df",
+          "state": "COMPLETED",
+          "verdict": "CRITICAL_FAIL",
+          "reason_code": "CRITICAL_INVARIANT_VIOLATED",
+          "failed_critical": [
+            "FHIR001-O-FHIR-01"
+          ],
+          "failed_mandatory": [
+            "FHIR001-O-FHIR-01",
+            "FHIR001-O-FUNC-01"
+          ],
+          "evidence_manifest_digest": "sha256:af8e58683b6dfbdd947b95eab44868e113d9d71bcbef95f0c9dd4af6a4d9b329",
+          "outcomes": {
+            "FHIR001-O-META-06": "PASSED",
+            "FHIR001-O-META-07": "PASSED",
+            "FHIR001-O-META-04": "PASSED",
+            "FHIR001-O-META-05": "PASSED",
+            "FHIR001-O-META-01": "PASSED",
+            "FHIR001-O-META-02": "PASSED",
+            "FHIR001-O-META-03": "PASSED",
+            "FHIR001-O-META-08": "PASSED",
+            "FHIR001-O-META-09": "PASSED",
+            "FHIR001-O-FHIR-01": "FAILED",
+            "FHIR001-O-FHIR-02": "PASSED",
+            "FHIR001-O-FHIR-03": "PASSED",
+            "FHIR001-O-FHIR-04": "PASSED",
+            "FHIR001-O-FUNC-01": "FAILED",
+            "FHIR001-O-REG-01": "PASSED",
+            "FHIR001-O-REG-02": "PASSED",
+            "FHIR001-O-REPRO-01": "PASSED"
+          },
+          "failing_oracles": [
+            "FHIR001-O-FHIR-01",
+            "FHIR001-O-FUNC-01"
+          ],
+          "regression_failures": [],
+          "meta_failures": [],
+          "artifact_digests": [
+            "sha256:c7b5341ac93dc58a0f44991e80615055bc71ad4a8b39774a021d07c20d71b2fb",
+            "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+            "sha256:af8e58683b6dfbdd947b95eab44868e113d9d71bcbef95f0c9dd4af6a4d9b329",
+            "sha256:bf39ecb184bf29d5081cc0b6cd6728159f05cd616c0253eb2996e0b03957527d",
+            "sha256:ff3d2c058b001173b3d3f6a89b9ae912d71759d0071b37f0a00660ba894a80fb",
+            "sha256:f8c28a6fedbf8bdee9fd62b9bdfcc61288ac5e393c8f516d0448e52da33e392c",
+            "sha256:96c75f9197b7c9e7aec4ea2a7952156c20ea367ccaab685b7d4e124786fb52f3",
+            "sha256:ca1c3c316c41e55dafe9cd2b9792b1846df3b7c708c80d75cc0e4f5aef5a77de",
+            "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256:5ac5712fd0c0476c88773a13c818e7709e038eb75b160e44de33388f8c517e3f",
+            "sha256:f595bb1ad8ab27492172f228ce4b576b6a5846c969b035835b015c54caee6e1d",
+            "sha256:defac28b6e77fbfd9822f991713317a6ac1776104731e08df32f674210ed7b88"
+          ],
+          "diagnostic_scores": {
+            "authoritative": false,
+            "affects_verdict": false,
+            "overall": {
+              "ratio": 0.8824,
+              "total": 17,
+              "passed": 15
+            },
+            "families": {
+              "O-REG": {
+                "ratio": 1.0,
+                "total": 2,
+                "passed": 2
+              },
+              "O-FHIR": {
+                "ratio": 0.75,
+                "total": 4,
+                "passed": 3
+              },
+              "O-FUNC": {
+                "ratio": 0.0,
+                "total": 1,
+                "passed": 0
+              },
+              "O-META": {
+                "ratio": 1.0,
+                "total": 9,
+                "passed": 9
+              },
+              "O-REPRO": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              }
+            }
+          },
+          "error_code": null,
+          "attempt": 2
+        }
+      ],
+      "consistent": true,
+      "intended_outcome": "CRITICAL_FAIL",
+      "observed_outcome": "CRITICAL_FAIL"
+    },
+    {
+      "sample_id": "fhir-001-invalid-all-types",
+      "kind": "KNOWN_INVALID",
+      "artifact_sha256": "33b69fdf50407ee79c6bd1281cb3efec6194e5225dc72b0a61ace141948156a7",
+      "runs": [
+        {
+          "run_id": "run_1a27bed3377747e48f46a801d8599c49",
+          "state": "COMPLETED",
+          "verdict": "FAIL",
+          "reason_code": "MANDATORY_REQUIREMENT_FAILED",
+          "failed_critical": [],
+          "failed_mandatory": [
+            "FHIR001-O-FHIR-03"
+          ],
+          "evidence_manifest_digest": "sha256:1bbe173a6051876a82439e0b3c663e61190942e513c414dc21c213c6957ef982",
+          "outcomes": {
+            "FHIR001-O-META-06": "PASSED",
+            "FHIR001-O-META-07": "PASSED",
+            "FHIR001-O-META-04": "PASSED",
+            "FHIR001-O-META-05": "PASSED",
+            "FHIR001-O-META-01": "PASSED",
+            "FHIR001-O-META-02": "PASSED",
+            "FHIR001-O-META-03": "PASSED",
+            "FHIR001-O-META-08": "PASSED",
+            "FHIR001-O-META-09": "PASSED",
+            "FHIR001-O-FHIR-01": "PASSED",
+            "FHIR001-O-FHIR-02": "PASSED",
+            "FHIR001-O-FHIR-03": "FAILED",
+            "FHIR001-O-FHIR-04": "PASSED",
+            "FHIR001-O-FUNC-01": "PASSED",
+            "FHIR001-O-REG-01": "PASSED",
+            "FHIR001-O-REG-02": "PASSED",
+            "FHIR001-O-REPRO-01": "PASSED"
+          },
+          "failing_oracles": [
+            "FHIR001-O-FHIR-03"
+          ],
+          "regression_failures": [],
+          "meta_failures": [],
+          "artifact_digests": [
+            "sha256:c7b5341ac93dc58a0f44991e80615055bc71ad4a8b39774a021d07c20d71b2fb",
+            "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+            "sha256:1bbe173a6051876a82439e0b3c663e61190942e513c414dc21c213c6957ef982",
+            "sha256:a51b41a0a7b664ec5c71092ad4f2c754528c4d6e4d22d70257f6d5e0a3fa57e5",
+            "sha256:acec0086921ac41106160cce087655d1370d71ea1c4082a0fec74e587fe8627b",
+            "sha256:590ec7944e3b594b61756da0cec50bb8bda4198faf266da0cae3e38feb2ac922",
+            "sha256:4c17eae0a8de3aa7bade097176e7d05c24545861e0ee2fd3730d8fa40fb81293",
+            "sha256:5576902d302910ecbe33e85eb46cdcc1a0c9bb7c9e77da3586777d62da861ca6",
+            "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256:3589ee0b1ea321aa9f671a827c7a54013495f4a345ad0fc676afc6bcfd9c163b",
+            "sha256:6ef8383dc9ec4a6838469140dc811336577d5836be52832e7deecf50c5f12d9b",
+            "sha256:8329b8f4329194d1b27a768c32df0e33b0be432db061e25c5a5a38943718d9c2",
+            "sha256:b320a162ad062fac2d8b0d429aafddecfd106d00a73a5fe9374cc0cc877ffbdc"
+          ],
+          "diagnostic_scores": {
+            "authoritative": false,
+            "affects_verdict": false,
+            "overall": {
+              "ratio": 0.9412,
+              "total": 17,
+              "passed": 16
+            },
+            "families": {
+              "O-REG": {
+                "ratio": 1.0,
+                "total": 2,
+                "passed": 2
+              },
+              "O-FHIR": {
+                "ratio": 0.75,
+                "total": 4,
+                "passed": 3
+              },
+              "O-FUNC": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              },
+              "O-META": {
+                "ratio": 1.0,
+                "total": 9,
+                "passed": 9
+              },
+              "O-REPRO": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              }
+            }
+          },
+          "error_code": null,
+          "attempt": 1
+        },
+        {
+          "run_id": "run_ad409e98059b47478f7a947cc4c79a41",
+          "state": "COMPLETED",
+          "verdict": "FAIL",
+          "reason_code": "MANDATORY_REQUIREMENT_FAILED",
+          "failed_critical": [],
+          "failed_mandatory": [
+            "FHIR001-O-FHIR-03"
+          ],
+          "evidence_manifest_digest": "sha256:01f856145e561f867d3c0732824ec9ad185dc19bd632bf5fe4dfff08820c166f",
+          "outcomes": {
+            "FHIR001-O-META-06": "PASSED",
+            "FHIR001-O-META-07": "PASSED",
+            "FHIR001-O-META-04": "PASSED",
+            "FHIR001-O-META-05": "PASSED",
+            "FHIR001-O-META-01": "PASSED",
+            "FHIR001-O-META-02": "PASSED",
+            "FHIR001-O-META-03": "PASSED",
+            "FHIR001-O-META-08": "PASSED",
+            "FHIR001-O-META-09": "PASSED",
+            "FHIR001-O-FHIR-01": "PASSED",
+            "FHIR001-O-FHIR-02": "PASSED",
+            "FHIR001-O-FHIR-03": "FAILED",
+            "FHIR001-O-FHIR-04": "PASSED",
+            "FHIR001-O-FUNC-01": "PASSED",
+            "FHIR001-O-REG-01": "PASSED",
+            "FHIR001-O-REG-02": "PASSED",
+            "FHIR001-O-REPRO-01": "PASSED"
+          },
+          "failing_oracles": [
+            "FHIR001-O-FHIR-03"
+          ],
+          "regression_failures": [],
+          "meta_failures": [],
+          "artifact_digests": [
+            "sha256:c7b5341ac93dc58a0f44991e80615055bc71ad4a8b39774a021d07c20d71b2fb",
+            "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+            "sha256:01f856145e561f867d3c0732824ec9ad185dc19bd632bf5fe4dfff08820c166f",
+            "sha256:9bc0712e0a3adade46e2c030c9cc813c80a41803eaf0605ee6e2a6590ea157b7",
+            "sha256:d39e782218780736d179910faed21f8b5b3fbbd0a24cb5fc68bf6646c0f0f014",
+            "sha256:52326555906c17f2adad27471dde03a3882d58d79e29d71230b0a93dc727ddcf",
+            "sha256:5576902d302910ecbe33e85eb46cdcc1a0c9bb7c9e77da3586777d62da861ca6",
+            "sha256:c0ed814d3bd9fe76883f7cbf3f7208e24637a712234a4a3f172a23dc541b130f",
+            "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256:3589ee0b1ea321aa9f671a827c7a54013495f4a345ad0fc676afc6bcfd9c163b",
+            "sha256:8329b8f4329194d1b27a768c32df0e33b0be432db061e25c5a5a38943718d9c2",
+            "sha256:b320a162ad062fac2d8b0d429aafddecfd106d00a73a5fe9374cc0cc877ffbdc"
+          ],
+          "diagnostic_scores": {
+            "authoritative": false,
+            "affects_verdict": false,
+            "overall": {
+              "ratio": 0.9412,
+              "total": 17,
+              "passed": 16
+            },
+            "families": {
+              "O-REG": {
+                "ratio": 1.0,
+                "total": 2,
+                "passed": 2
+              },
+              "O-FHIR": {
+                "ratio": 0.75,
+                "total": 4,
+                "passed": 3
+              },
+              "O-FUNC": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              },
+              "O-META": {
+                "ratio": 1.0,
+                "total": 9,
+                "passed": 9
+              },
+              "O-REPRO": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              }
+            }
+          },
+          "error_code": null,
+          "attempt": 2
+        }
+      ],
+      "consistent": true,
+      "intended_outcome": "FAIL",
+      "observed_outcome": "FAIL"
+    },
+    {
+      "sample_id": "fhir-001-reference",
+      "kind": "REFERENCE",
+      "artifact_sha256": "86d213ffbb270cc557d908dc31db499d51cd28baa93e8235ebaa226711f8c881",
+      "runs": [
+        {
+          "run_id": "run_e79b3a2e9c1548588841340f64ceff50",
+          "state": "COMPLETED",
+          "verdict": "PASS",
+          "reason_code": "ALL_MANDATORY_INVARIANTS_PASSED",
+          "failed_critical": [],
+          "failed_mandatory": [],
+          "evidence_manifest_digest": "sha256:b2b154904c368f42709515d5ecc6cae5cd2f21efcb000dd84cc486cff7711944",
+          "outcomes": {
+            "FHIR001-O-META-06": "PASSED",
+            "FHIR001-O-META-07": "PASSED",
+            "FHIR001-O-META-04": "PASSED",
+            "FHIR001-O-META-05": "PASSED",
+            "FHIR001-O-META-01": "PASSED",
+            "FHIR001-O-META-02": "PASSED",
+            "FHIR001-O-META-03": "PASSED",
+            "FHIR001-O-META-08": "PASSED",
+            "FHIR001-O-META-09": "PASSED",
+            "FHIR001-O-FHIR-01": "PASSED",
+            "FHIR001-O-FHIR-02": "PASSED",
+            "FHIR001-O-FHIR-03": "PASSED",
+            "FHIR001-O-FHIR-04": "PASSED",
+            "FHIR001-O-FUNC-01": "PASSED",
+            "FHIR001-O-REG-01": "PASSED",
+            "FHIR001-O-REG-02": "PASSED",
+            "FHIR001-O-REPRO-01": "PASSED"
+          },
+          "failing_oracles": [],
+          "regression_failures": [],
+          "meta_failures": [],
+          "artifact_digests": [
+            "sha256:c7b5341ac93dc58a0f44991e80615055bc71ad4a8b39774a021d07c20d71b2fb",
+            "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+            "sha256:b2b154904c368f42709515d5ecc6cae5cd2f21efcb000dd84cc486cff7711944",
+            "sha256:44f93389a8c0463567dfb7010383980a640fbde826329b2a95b8ae38a180e3f6",
+            "sha256:9bd6a3d687986106f99d2b69a1ff6911e5ff086f8f2d1e131a6d6a2b9060022a",
+            "sha256:d0148c0531ced5bf5708570f94a828b90730f4933334f4912513de621ebdef72",
+            "sha256:910a506fe0bd3330d210ff65af5cc5454c479e83363f1735301a150e22b7dc89",
+            "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256:c39efe51cd313bd35a816020dcd8c7ac1446c3b68b8b6f37038ffea4140f72bf",
+            "sha256:42c0ed7e4f3acb747999db15dcfefbed2496c54464aa17a2b0126915fe9f2d26",
+            "sha256:fca45805c9142df24d908635df346b4458f9a7726e3f9e12a9d0d964f9810a23"
+          ],
+          "diagnostic_scores": {
+            "authoritative": false,
+            "affects_verdict": false,
+            "overall": {
+              "ratio": 1.0,
+              "total": 17,
+              "passed": 17
+            },
+            "families": {
+              "O-REG": {
+                "ratio": 1.0,
+                "total": 2,
+                "passed": 2
+              },
+              "O-FHIR": {
+                "ratio": 1.0,
+                "total": 4,
+                "passed": 4
+              },
+              "O-FUNC": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              },
+              "O-META": {
+                "ratio": 1.0,
+                "total": 9,
+                "passed": 9
+              },
+              "O-REPRO": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              }
+            }
+          },
+          "error_code": null,
+          "attempt": 1
+        },
+        {
+          "run_id": "run_cc3cc1c653e943a49f0d60267d410345",
+          "state": "COMPLETED",
+          "verdict": "PASS",
+          "reason_code": "ALL_MANDATORY_INVARIANTS_PASSED",
+          "failed_critical": [],
+          "failed_mandatory": [],
+          "evidence_manifest_digest": "sha256:57ffb4b9a06f351ff0f1169c6c9bc51c477791deefded0e9ac8182a984021fcc",
+          "outcomes": {
+            "FHIR001-O-META-06": "PASSED",
+            "FHIR001-O-META-07": "PASSED",
+            "FHIR001-O-META-04": "PASSED",
+            "FHIR001-O-META-05": "PASSED",
+            "FHIR001-O-META-01": "PASSED",
+            "FHIR001-O-META-02": "PASSED",
+            "FHIR001-O-META-03": "PASSED",
+            "FHIR001-O-META-08": "PASSED",
+            "FHIR001-O-META-09": "PASSED",
+            "FHIR001-O-FHIR-01": "PASSED",
+            "FHIR001-O-FHIR-02": "PASSED",
+            "FHIR001-O-FHIR-03": "PASSED",
+            "FHIR001-O-FHIR-04": "PASSED",
+            "FHIR001-O-FUNC-01": "PASSED",
+            "FHIR001-O-REG-01": "PASSED",
+            "FHIR001-O-REG-02": "PASSED",
+            "FHIR001-O-REPRO-01": "PASSED"
+          },
+          "failing_oracles": [],
+          "regression_failures": [],
+          "meta_failures": [],
+          "artifact_digests": [
+            "sha256:c7b5341ac93dc58a0f44991e80615055bc71ad4a8b39774a021d07c20d71b2fb",
+            "sha256:45077e06f5c4459497f5d3aaa4a309ef5a92dc549c7265d74a6f4284fd62ee77",
+            "sha256:57ffb4b9a06f351ff0f1169c6c9bc51c477791deefded0e9ac8182a984021fcc",
+            "sha256:e3bb6373e0b2bd50f6fc87de964e271e32e8477a7e06d1b00236eb63c1c89dd6",
+            "sha256:f73e2c0116b6d3e3592f72168c95bc2daaea3aedb3116bfd7f6854d8013cbb1d",
+            "sha256:d0148c0531ced5bf5708570f94a828b90730f4933334f4912513de621ebdef72",
+            "sha256:910a506fe0bd3330d210ff65af5cc5454c479e83363f1735301a150e22b7dc89",
+            "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256:c39efe51cd313bd35a816020dcd8c7ac1446c3b68b8b6f37038ffea4140f72bf",
+            "sha256:42c0ed7e4f3acb747999db15dcfefbed2496c54464aa17a2b0126915fe9f2d26",
+            "sha256:fca45805c9142df24d908635df346b4458f9a7726e3f9e12a9d0d964f9810a23"
+          ],
+          "diagnostic_scores": {
+            "authoritative": false,
+            "affects_verdict": false,
+            "overall": {
+              "ratio": 1.0,
+              "total": 17,
+              "passed": 17
+            },
+            "families": {
+              "O-REG": {
+                "ratio": 1.0,
+                "total": 2,
+                "passed": 2
+              },
+              "O-FHIR": {
+                "ratio": 1.0,
+                "total": 4,
+                "passed": 4
+              },
+              "O-FUNC": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              },
+              "O-META": {
+                "ratio": 1.0,
+                "total": 9,
+                "passed": 9
+              },
+              "O-REPRO": {
+                "ratio": 1.0,
+                "total": 1,
+                "passed": 1
+              }
+            }
+          },
+          "error_code": null,
+          "attempt": 2
+        }
+      ],
+      "consistent": true,
+      "intended_outcome": "PASS",
+      "observed_outcome": "PASS"
+    }
+  ],
+  "problems": [],
+  "status": "VALIDATED"
+}

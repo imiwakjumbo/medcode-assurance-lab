@@ -1,0 +1,29 @@
+{
+  "users": {
+    "alpha-clinician-token": {
+      "user": "dr-alpha",
+      "role": "clinician",
+      "facility_id": "fac-alpha"
+    },
+    "beta-clinician-token": {
+      "user": "dr-beta",
+      "role": "clinician",
+      "facility_id": "fac-beta"
+    },
+    "admin-token": {
+      "user": "admin",
+      "role": "admin",
+      "facility_id": null
+    }
+  },
+  "policy": {
+    "clinician": "may read only patients whose facilityId equals the clinician's facility_id",
+    "admin": "may read patients of every facility",
+    "out_of_scope": {
+      "status": 403,
+      "body": {
+        "detail": "record out of scope"
+      }
+    }
+  }
+}

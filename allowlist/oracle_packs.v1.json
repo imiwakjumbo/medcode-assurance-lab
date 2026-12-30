@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "allowlist_id": "medcode-oracle-packs",
+  "allowlist_version": "1",
+  "packs": [
+    {
+      "schema_version": "1.0",
+      "pack_id": "public-healthcare-v1",
+      "version": "1.0.0",
+      "classification": "PUBLIC",
+      "manifest_sha256": "c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f",
+      "approved_at": "2026-12-30T10:06:29.508578+00:00",
+      "approved_by": "GLM engineering handoff (automated machine review; no independent human review)"
+    }
+  ]
+}

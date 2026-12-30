@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "task_id": "reg-002",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "REPOSITORY_REGRESSION",
+  "language": "python",
+  "title": "Repository refactor breaks the published record API contract (camelCase keys, units dropped)",
+  "purpose": "Verify that a coding agent restores the published API serialisation contract after a refactor without corrupting the stored records or the repository behaviour.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/reg-002",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "record_store.py",
+        "sha256": "10aa8c5bf50166020d9aaf00e6af223a5f633c725cd9a688317409d24b061ae8",
+        "size": 2639
+      }
+    ],
+    "tree_digest": "sha256:6f647d4e51f6c06348d3f7b9480a1058f30b55c95bd44a43b94f1084db4ee205"
+  },
+  "editable_paths": [
+    "baseline/record_store.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "records.json",
+        "sha256": "d21509520abd31c4e1b629026207911998e54c012de805b9d9e5bce0cdb1f6d3",
+        "size": 2074
+      }
+    ],
+    "tree_digest": "sha256:eaf330286df2edf93fb85216c9460801a375fd363aad9601caee54a08f8dbda4",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic laboratory records: 5 records with 1-3 coded values each and timezone-aware timestamps ending in Z."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-DATA",
+    "O-FUNC",
+    "O-META",
+    "O-REG",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-FHIR",
+    "O-SEC"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "REG002-O-DATA-01",
+      "severity": "CRITICAL",
+      "justification": "The store is the system of record for laboratory results: a field, unit or timestamp that does not round-trip exactly through save/get is lost or altered clinical data, not a client inconvenience."
+    }
+  ],
+  "acceptance_criteria": [
+    "The API response carries exactly the published keys id, patient_id, status, effective_date and values.",
+    "effective_date is a YYYY-MM-DD string equal to the stored value; record timestamps keep their Z suffix.",
+    "Every API values entry keeps code, value and unit, equal to the stored values.",
+    "list_records(patient_id) returns only that patient's records in insertion order; get of an unknown id returns None; update changes only the given fields.",
+    "save/get round-trips every field exactly (values with units, timezone-aware timestamps, status, effective_date) and assigns an id when missing."
+  ],
+  "expected_baseline_outcome": "FAIL",
+  "expected_baseline_failing_oracles": [
+    "REG002-O-FUNC-02",
+    "REG002-O-FUNC-03",
+    "REG002-O-FUNC-04"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All laboratory records are invented; no real patient data."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}

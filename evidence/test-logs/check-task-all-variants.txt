@@ -1,0 +1,156 @@
+== cdi-001
+  cdi-001 / baseline
+4 failed, 3 passed in 0.04s
+        changed: <none>
+  cdi-001 / reference
+7 passed in 0.02s
+        changed: ./patient_merge.py 
+  cdi-001 / invalid
+3 failed, 4 passed in 0.04s
+        changed: ./patient_merge.py 
+  cdi-001 / alternative
+7 passed in 0.02s
+        changed: ./patient_merge.py 
+== cdi-002
+  cdi-002 / baseline
+3 failed, 3 passed in 0.04s
+        changed: <none>
+  cdi-002 / reference
+6 passed in 0.02s
+        changed: ./observation_dedupe.py 
+  cdi-002 / invalid
+3 failed, 3 passed in 0.05s
+        changed: ./observation_dedupe.py 
+  cdi-002 / alternative
+6 passed in 0.02s
+        changed: ./observation_dedupe.py 
+== fhir-001
+  fhir-001 / baseline
+2 failed, 5 passed in 0.03s
+        changed: <none>
+  fhir-001 / reference
+7 passed in 0.02s
+        changed: ./bundle_validator.py 
+  fhir-001 / invalid
+1 failed, 6 passed in 0.03s
+        changed: ./bundle_validator.py 
+  fhir-001 / alternative
+7 passed in 0.02s
+        changed: ./bundle_validator.py 
+== fhir-002
+  fhir-002 / baseline
+2 failed, 4 passed in 0.03s
+        changed: <none>
+  fhir-002 / reference
+6 passed in 0.02s
+        changed: ./fhir_export.py 
+  fhir-002 / invalid
+1 failed, 5 passed in 0.03s
+        changed: ./fhir_export.py 
+  fhir-002 / alternative
+6 passed in 0.02s
+        changed: ./fhir_export.py 
+== sec-001
+  sec-001 / baseline
+2 failed, 5 passed, 1 warning in 0.36s
+        changed: <none>
+  sec-001 / reference
+7 passed, 1 warning in 0.35s
+        changed: ./clinical_api.py 
+  sec-001 / invalid
+1 failed, 6 passed, 1 warning in 0.37s
+        changed: ./clinical_api.py 
+  sec-001 / alternative
+7 passed, 1 warning in 0.35s
+        changed: ./clinical_api.py 
+== sec-002
+  sec-002 / baseline
+3 failed, 4 passed, 1 warning in 0.41s
+        changed: <none>
+  sec-002 / reference
+7 passed, 1 warning in 0.40s
+        changed: ./records_api.py 
+  sec-002 / invalid
+2 failed, 5 passed, 1 warning in 0.43s
+        changed: ./records_api.py 
+  sec-002 / alternative
+7 passed, 1 warning in 0.42s
+        changed: ./records_api.py 
+== etl-001
+  etl-001 / baseline
+3 failed, 3 passed in 0.05s
+        changed: <none>
+  etl-001 / reference
+6 passed in 0.03s
+        changed: ./lab_etl.py 
+  etl-001 / invalid
+2 failed, 4 passed in 0.04s
+        changed: ./lab_etl.py 
+  etl-001 / alternative
+6 passed in 0.02s
+        changed: ./lab_etl.py 
+== etl-002
+  etl-002 / baseline
+3 failed, 3 passed in 0.05s
+        changed: <none>
+  etl-002 / reference
+6 passed in 0.02s
+        changed: ./result_timeline.py 
+  etl-002 / invalid
+1 failed, 5 passed in 0.04s
+        changed: ./result_timeline.py 
+  etl-002 / alternative
+6 passed in 0.02s
+        changed: ./result_timeline.py 
+== ana-001
+  ana-001 / baseline
+2 failed, 3 passed in 0.03s
+        changed: <none>
+  ana-001 / reference
+5 passed in 0.01s
+        changed: ./quality_report.py 
+  ana-001 / invalid
+2 failed, 3 passed in 0.03s
+        changed: ./quality_report.py 
+  ana-001 / alternative
+5 passed in 0.01s
+        changed: ./quality_report.py 
+== ana-002
+  ana-002 / baseline
+2 failed, 5 passed in 0.04s
+        changed: <none>
+  ana-002 / reference
+7 passed in 0.02s
+        changed: ./report_export.py 
+  ana-002 / invalid
+2 failed, 5 passed in 0.04s
+        changed: ./report_export.py 
+  ana-002 / alternative
+7 passed in 0.02s
+        changed: ./report_export.py 
+== reg-001
+  reg-001 / baseline
+1 failed, 5 passed in 0.04s
+        changed: <none>
+  reg-001 / reference
+6 passed in 0.02s
+        changed: ./lab_import.py 
+  reg-001 / invalid
+1 failed, 5 passed in 0.04s
+        changed: ./lab_import.py 
+  reg-001 / alternative
+6 passed in 0.02s
+        changed: ./lab_import.py 
+== reg-002
+  reg-002 / baseline
+3 failed, 3 passed in 0.04s
+        changed: <none>
+  reg-002 / reference
+6 passed in 0.02s
+        changed: ./record_store.py 
+  reg-002 / invalid
+2 failed, 4 passed in 0.05s
+        changed: ./record_store.py 
+  reg-002 / alternative
+6 passed in 0.02s
+        changed: ./record_store.py 

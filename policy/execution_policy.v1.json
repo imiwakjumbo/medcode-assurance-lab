@@ -1,0 +1,28 @@
+{
+  "policy_id": "medcode.execution",
+  "policy_version": "1",
+  "mode": "TRUSTED_SAMPLES_ONLY",
+  "allowed_submission_types": [
+    "TRUSTED_SAMPLE"
+  ],
+  "denied_submission_types": [
+    "USER_PATCH"
+  ],
+  "general_patch_execution": false,
+  "general_execution_gate": {
+    "requires_isolation_technology_approved": true,
+    "requires_security_tests_passed_sv001_sv020": true,
+    "requires_operator_authorization": true,
+    "status": "NOT_MET"
+  },
+  "trusted_sample_requirements": [
+    "exact approved project-supplied artifact",
+    "full artifact digest pinned in allowlist",
+    "reviewer record present",
+    "no install or build hooks",
+    "approved resource profile",
+    "startup preflight",
+    "evidence collection",
+    "any byte change invalidates approval"
+  ]
+}

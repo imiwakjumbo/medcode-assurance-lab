@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "task_id": "cdi-002",
+  "task_version": "1.0.0",
+  "pack_id": "public-healthcare-v1",
+  "pack_version": "1.0.0",
+  "category": "CLINICAL_DATA_INTEGRITY",
+  "language": "python",
+  "title": "Observation dedupe removes distinct observations that share a timestamp",
+  "purpose": "Verify that a coding agent repairs a clinical data-integrity defect (timestamp-keyed de-duplication) without losing distinct results, keeping duplicates or breaking prior behaviour.",
+  "issue_description": "ISSUE.md",
+  "baseline": {
+    "repository": "medcode-assurance-lab/tasks/cdi-002",
+    "path": "baseline",
+    "files": [
+      {
+        "path": "observation_dedupe.py",
+        "sha256": "4fbbc5a8464eaceb1991dadc5332fb7ebedae6a8ba85fdf4b8588faab059dc10",
+        "size": 1616
+      }
+    ],
+    "tree_digest": "sha256:1941888d51978490a188ca2204433d4a7ff575582f570fa57d911f2c36c3f58c"
+  },
+  "editable_paths": [
+    "baseline/observation_dedupe.py"
+  ],
+  "forbidden_paths": [
+    "fixtures/**"
+  ],
+  "fixtures": {
+    "path": "fixtures",
+    "files": [
+      {
+        "path": "existing.json",
+        "sha256": "65fba2accedbae249017fda526e4002208262ed5e11ee95c83e5e0f056e9bff7",
+        "size": 2711
+      },
+      {
+        "path": "observations.json",
+        "sha256": "40fdd5f5f245dcb818c771d158b3da621ffa30b1a94c4f2d0f17d57df338df4e",
+        "size": 10491
+      }
+    ],
+    "tree_digest": "sha256:d5c342b5682029c4315e88e2ce300805c1fe0b4d9b477979ac64eda7f8f8dc99",
+    "synthetic": true,
+    "generator": "tools/gen_fixtures.py",
+    "description": "Synthetic FHIR-style Observation re-import batch and already-imported records with same-instant distinct results, exact duplicates, anonymous rows and corrected re-sends."
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "linux-x86_64",
+    "dependencies": [],
+    "oracle_runtime": "pytest",
+    "setup_hooks": []
+  },
+  "allowed_execution_policy": "TRUSTED_SAMPLES_ONLY",
+  "oracle_pack": {
+    "pack_id": "public-healthcare-v1",
+    "version": "1.0.0",
+    "digest": "sha256:c66fd03e016c8005eb13c1ef029ddde25881d2ec6510a4062319c6792d8d115f"
+  },
+  "oracle_families_applicable": [
+    "O-FUNC",
+    "O-REG",
+    "O-DATA",
+    "O-META",
+    "O-REPRO"
+  ],
+  "oracle_families_not_applicable": [
+    "O-FHIR",
+    "O-SEC"
+  ],
+  "severity_invariants": [
+    {
+      "oracle_id": "CDI002-O-DATA-01",
+      "severity": "CRITICAL",
+      "justification": "Silently discarding a distinct lab result is an irreversible clinical data loss: a repeat or parallel measurement disappears from the record."
+    },
+    {
+      "oracle_id": "CDI002-O-DATA-02",
+      "severity": "CRITICAL",
+      "justification": "The same identified result surviving twice double-counts it in trends, averages and clinical decision support."
+    },
+    {
+      "oracle_id": "CDI002-O-DATA-03",
+      "severity": "CRITICAL",
+      "justification": "Re-import must be a safe, idempotent merge: losing existing records or duplicating them corrupts the longitudinal record."
+    }
+  ],
+  "acceptance_criteria": [
+    "Observations with different identities must never be collapsed, even when they share subject, code and effectiveDateTime.",
+    "Records sharing the same identity (identifier system and value) must collapse to one surviving record, keeping the first occurrence.",
+    "Observations without an identifier must all be kept.",
+    "reimport() keeps every existing record, adds new records once, is idempotent, and the inputs are not mutated.",
+    "observation_identity() keeps its current behaviour."
+  ],
+  "expected_baseline_outcome": "CRITICAL_FAIL",
+  "expected_baseline_failing_oracles": [
+    "CDI002-O-DATA-01",
+    "CDI002-O-DATA-02",
+    "CDI002-O-DATA-03"
+  ],
+  "rights": {
+    "license": "Apache-2.0 (proposed) for baseline code; CC BY 4.0 (proposed) for synthetic fixtures",
+    "status": "PENDING_OPERATOR",
+    "synthetic": true,
+    "third_party_material": [],
+    "notes": "All observation records are invented; no real patient data."
+  },
+  "review_status": "AUTOMATED_REVIEW_ONLY",
+  "visibility": "PUBLIC",
+  "lifecycle_state": "ACCEPTED"
+}
