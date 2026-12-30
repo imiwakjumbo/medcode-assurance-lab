@@ -53,8 +53,8 @@ Test names refer to `tests/` (backend), `dashboard/e2e/` (Playwright) and `dashb
 | FR-036 | Real four-verdict demonstrations | `demos/` (52 replays) | `test_demonstrations_are_labelled_replays_and_never_count_as_new_runs` | MET |
 | FR-037 | Replays labelled, provenance-linked, sanitized | `services/demo_service.py` | same test + audit rule 4 | MET |
 | FR-038 | Hosted demo without arbitrary patch upload/execution | dashboard (read-only, `GET` only) | e2e suite; no upload feature exists | MET (self-hosted) |
-| FR-039 | Public README, docs, security, contributor and release guidance | `README.md`, `docs/`, community docs | — | MET (repository private pending operator decision) |
-| FR-040 | Rights inventory for all code/data/tests/brand/external material | `rights/inventory.json` (15 records) | `/api/v1/rights` asserted in `tests/integration/test_api.py`; audit tool | PARTIAL (decisions pending) |
+| FR-039 | Public README, docs, security, contributor and release guidance | `README.md`, `docs/`, community docs | — | MET (source repository public since 2026-12-30; operator decision) |
+| FR-040 | Rights inventory for all code/data/tests/brand/external material | `rights/inventory.json` (18 records, inventory 1.1.0) | `/api/v1/rights` asserted in `tests/integration/test_api.py`; audit tool | MET for project-owned material (operator decision 2026-12-30); not legal clearance of third-party rights |
 | FR-041 | Task authoring tutorial + non-executing validation | `docs/task-authoring.md` | `test_static_validation_*` | MET |
 | FR-042 | Versioned releases, compatibility, artifact verification | version stamps, `medcode evidence verify` | `test_export_bundle_verification_detects_tampering_and_sanitizes` | PARTIAL (no release published; no signing) |
 
@@ -96,14 +96,14 @@ Test names refer to `tests/` (backend), `dashboard/e2e/` (Playwright) and `dashb
 | A07 genuine recorded four verdicts with raw logs and sanitized replays | MET | 52 replays; timeout scenario covered by test only |
 | A08 residual risks in installer docs and pre-execution notice | MET | |
 | A09 no protected oracle / reference / held-out / secret / key in source or replays | MET | `tools/audit_repo.py` |
-| A10 rights inventory, approved licenses, public docs, vulnerability process | PARTIAL | licenses proposed only |
+| A10 rights inventory, approved licenses, public docs, vulnerability process | MET (operator decision 2026-12-30) | licenses decided for project-owned material; brand and protected assets excluded; third-party notices in `NOTICE` |
 | A11 version / tag / artifact checks and release compatibility tested | PARTIAL | no release or tag published |
-| A12 explicit public release authorisation | **NOT GRANTED** | repository private |
+| A12 explicit public release authorisation | **GRANTED (source repository)** | operator decision 2026-12-30; signed release, Docker verification and general execution remain unauthorised |
 | B01 ≥ 12 validated tasks, ≥ 2 per category | MET | 12 / 12 |
 | B02 pinned baseline and synthetic fixture provenance | MET | |
 | B03 reference passes, invalid rejected for intended reason, alternative passes | MET | |
 | B04 critical invariants and error taxonomy justified | MET | `severity_invariants[].justification` |
-| B05 repeated runs stable; ambiguity, nondeterminism, failed rights quarantined | MET (mechanism) | rights pending for all tasks; nothing distributed |
+| B05 repeated runs stable; ambiguity, nondeterminism, failed rights quarantined | MET (mechanism) | rights decided at inventory level; per-task rights fields frozen with the hash-pinned manifests |
 | B06 public vs held-out classification, separate packs | PARTIAL | classification present; no held-out pack |
 | B07 real count reported; no unsupported benchmark claim | MET | |
 | C01 isolation technology approved | **NOT MET** | |

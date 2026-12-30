@@ -46,7 +46,10 @@ test.describe("canonical data and restricted-mode presentation", () => {
     await expect(page.getByTestId("verdict-summary")).toBeVisible();
     await expect(page.getByTestId("observations")).toBeVisible();
     await expect(page.getByTestId("diagnostic-scores")).toContainText("never change the verdict");
-    await expect(page.getByTestId("events")).toContainText("RECEIVED");
+    // The canonical event history must be rendered. Do not depend on which run is listed first: a replay-only
+    // installation lists the staged interruption replay (platform-invalid-run-worker-restart) first, and its
+    // history starts at QUEUED because no oracle ever ran for it; every other run starts at RECEIVED.
+    await expect(page.getByTestId("events")).toContainText(/RECEIVED|QUEUED/);
     const badge = page.locator('[data-testid^="verdict-badge-"]').first();
     await expect(badge).toBeVisible();
     const text = (await badge.textContent()) ?? "";

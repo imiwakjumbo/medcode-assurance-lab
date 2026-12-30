@@ -1,39 +1,56 @@
 MedCode Assurance Lab
 Copyright 2026 Imiwak Jumbo
 
-LICENSE STATUS (read with docs/licenses-and-provenance.md)
+LICENSING
 ---------------------------------------------------------
-The LICENSE file in this repository is the Apache License 2.0, applied as a PROPOSED
-license for the application and platform test code. Final license decisions for
-software, test code, fixtures, reference solutions, documentation and brand are made
-separately by the project owner and were pending at the time of this revision. No
-distribution has occurred under it. License suggestions are not legal clearance.
+The licensing policy recorded here was set by the project owner (operator) on 2026-12-30 for the
+publication of this source repository. The machine-readable record is rights/inventory.json
+(inventory 1.1.0); read it with docs/licenses-and-provenance.md. These statements cover
+project-owned material only and are not legal clearance of third-party rights.
 
-Components and their separate status
-------------------------------------
-* medcode/ (application code), tests/ (platform tests), tools/  -> Apache-2.0 (proposed)
-* dashboard/ (Next.js application code)                          -> Apache-2.0 (proposed)
-* tasks/*/baseline (benchmark baseline code)                     -> Apache-2.0 (proposed); executable test code
-* tasks/*/fixtures (synthetic FHIR-style records)                -> CC BY 4.0 (proposed); all records invented,
-                                                                    no real patient data, no LOINC/SNOMED content
-* docs/, README.md                                               -> CC BY 4.0 (proposed)
-* docs/assets/medcode-assurance-lab-banner.png, project name     -> brand assets; ALL RIGHTS RESERVED; not
-                                                                    covered by the code or data licenses; trademark
-                                                                    status unverified
-* Oracle packs, reference solutions, negative controls           -> protected; never in this repository;
-                                                                    distribution decided by the operator
-* rights/inventory.json                                          -> the authoritative rights inventory
+Project-owned components
+------------------------
+* medcode/ (application and CLI code), dashboard/ (Next.js application code),
+  tests/ (platform tests), tools/ (validation, evidence and audit scripts)   -> Apache License 2.0
+* tasks/*/baseline (benchmark baseline code; executable test code)           -> Apache License 2.0
+* tasks/*/fixtures (synthetic FHIR-style records), README.md, CHANGELOG.md,
+  CONTRIBUTING.md, SECURITY.md, docs/ (documentation)                        -> CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/); all records invented, no real
+  patient data, no LOINC/SNOMED CT content
+* docs/assets/medcode-assurance-lab-banner.png and the project name
+  "MedCode Assurance Lab"                                                    -> brand assets; ALL RIGHTS RESERVED;
+  not covered by the code or data licenses; no trademark licence is granted
+  or implied; trademark status unverified. The banner is approved by the
+  operator for public display as the project identity and is not a claim of
+  trademark registration or clearance. The dashboard header uses a scaled
+  display copy (dashboard/public/banner-900.png) with identical artwork.
+* Oracle packs, reference solutions, negative controls and alternative
+  solutions                                                                -> protected assets; never in this
+  repository; only their digests appear here; distribution decided by the
+  operator
 
-Third-party software used under its own license
------------------------------------------------
-FastAPI, Pydantic, Starlette, Uvicorn, psycopg, httpx, pytest, anyio (Python);
-Next.js, React, Tailwind CSS, Jest, Playwright, TypeScript (Node.js).
-Exact versions are pinned in pyproject.toml, requirements.lock.txt and dashboard/package-lock.json.
-Their license texts are retained in the respective packages.
+Third-party software used under its own license (not redistributed in this repository)
+-------------------------------------------------------------------------------------
+Python (pinned in pyproject.toml and requirements.lock.txt): FastAPI, Pydantic, Starlette,
+Uvicorn, httpx, pytest, anyio and transitive dependencies under the MIT, BSD-3-Clause,
+BSD-2-Clause and Apache-2.0 licenses; psycopg, psycopg-binary and psycopg-pool under the
+GNU Lesser General Public License v3.0 only (LGPL-3.0), used as unmodified libraries.
+Node.js (pinned in dashboard/package-lock.json): Next.js, React, Tailwind CSS, Jest,
+Playwright, TypeScript and transitive dependencies under the MIT, ISC, Apache-2.0,
+BSD-3-Clause, BSD-2-Clause, BlueOak-1.0.0 and MIT-0 licenses, plus lightningcss (MPL-2.0),
+@img/sharp-libvips-linux-x64 (LGPL-3.0-or-later) and caniuse-lite (CC BY 4.0) in the
+dashboard build tree.
+Their license texts are retained in the respective packages. A binary distribution (for
+example the Docker images) must carry these notices.
+
+Community documents
+-------------------
+CODE_OF_CONDUCT.md is adapted from the Contributor Covenant, version 2.1
+(https://www.contributor-covenant.org/version/2/1/code_of_conduct/), used under CC BY 4.0.
 
 Standards referenced by link only (no copied content)
 ------------------------------------------------------
-HL7 FHIR R4 (4.0.1), NIST AI RMF 1.0, NIST SP 800-190, OWASP LLM Top 10,
-Docker Engine security documentation, OpenAPI Specification, RFC 9457.
+HL7 FHIR R4 (4.0.1), UCUM (referenced by identifier), NIST AI RMF 1.0, NIST SP 800-190,
+OWASP LLM Top 10, Docker Engine security documentation, OpenAPI Specification, RFC 9457.
 
 No MedLattice-derived code, data or documentation is included.

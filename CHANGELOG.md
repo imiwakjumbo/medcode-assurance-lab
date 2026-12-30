@@ -5,6 +5,36 @@ All notable changes to MedCode Assurance Lab are documented here. The format fol
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Entries describe what was
 actually implemented and verified; unverified items are labelled as such.
 
+## [Unreleased]
+
+### Changed
+- Source repository made public (operator decision, 2026-12-30). Publication of the source code is
+  not a signed software release: no release artifact exists, the Docker deployment is still unverified
+  on a clean machine, and general patch execution remains disabled.
+- Licensing policy for project-owned material recorded: Apache-2.0 for application, CLI, dashboard,
+  platform-test, tooling and benchmark-baseline code; CC BY 4.0 for synthetic fixtures and
+  documentation. Brand assets and protected material are excluded from those licenses.
+  `rights/inventory.json` 1.1.0 adds records for `tools/` and the adapted code of conduct, corrects
+  the license of the psycopg packages to LGPL-3.0-only, and records the MPL-2.0 / LGPL-3.0-or-later /
+  CC BY 4.0 packages in the dashboard build tree (relevant to any distributed image, not to the
+  source repository).
+- Documentation updated for the public repository: A12 status, the resolved visibility conflict,
+  third-party notices, and a re-verification record for the publication session in
+  `docs/evidence-and-reproducibility.md`.
+
+### Fixed
+- Dashboard end-to-end check *runs list and run detail expose one canonical verdict record* no longer
+  depends on which run happens to be listed first. On a replay-only installation the first run is the
+  staged worker-restart replay, whose event history starts at `QUEUED`; the check previously asserted
+  `RECEIVED` and failed in that state (12 passed, 2 failed).
+
+### Re-verified in the publication session (without protected assets)
+- Backend: 52 passed, 41 skipped (the 41 need the protected oracle pack and samples), 0 failed.
+- Resource-limit enforcement exercised independently through the oracle runner: 6 of 6 behaved as
+  required, including the fail-closed `LIMITS_NOT_APPLIED` path when `prlimit` is unavailable.
+- Dashboard: typecheck clean, 12 Jest checks and 14 Playwright checks passed.
+- Not re-run: Release-B validation of the 12 tasks and the Docker deployment.
+
 ## [0.1.0] - 2026-12-30
 
 Restricted release (Release A + Release B of the engineering package). **Not a general

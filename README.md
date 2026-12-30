@@ -8,6 +8,8 @@ MedCode Assurance Lab evaluates code changes to healthcare software against **in
 
 > **Status: restricted release (Release A/B). Trusted samples only.**
 > This release executes **only project-supplied, reviewed, hash-verified trusted samples**. It **does not evaluate users' own patches**. General patch execution is disabled until an approved isolation technology passes documented security tests *and* the operator separately authorises it. Docker packaging is not proof of hostile-code containment. No independent external security review has been performed. See [Known limitations](docs/known-limitations.md) and [Security model](docs/security-model.md).
+>
+> The source repository is public. That is a publication of source code, **not** a signed software release: no release artifact has been published, and the Docker deployment has not been verified on a clean machine.
 
 ## What is actually implemented and verified
 
@@ -21,7 +23,7 @@ MedCode Assurance Lab evaluates code changes to healthcare software against **in
 | Docker self-hosting | configuration provided; **clean-machine installation NOT verified** (no Docker in the build sandbox) | [Installation](docs/installation.md) |
 | Release signing | **no signing mechanism approved**; release verification fails closed by design | [Release verification](docs/release-verification.md) |
 
-Counts above reflect real executions recorded on 2026-12-30 in the build environment described in [evidence/environment.json](evidence/environment.json). Nothing on this page is simulated.
+Counts above reflect real executions recorded on 2026-12-30 in the build environment described in [evidence/environment.json](evidence/environment.json). Nothing on this page is simulated. An independent re-verification on the same date, **without** the protected oracle pack and samples, is recorded in [Evidence and reproducibility](docs/evidence-and-reproducibility.md): 52 backend tests passed and the 41 that require the protected assets were skipped; all 12 Jest and 14 Playwright checks passed.
 
 ## How verdicts work
 
@@ -143,7 +145,7 @@ Contributors can author a task and validate it statically **without anything bei
 
 [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
 
-Licensing is **proposed, pending operator decision**: Apache-2.0 for application and test code, CC BY 4.0 for synthetic fixtures and documentation. Reference solutions, oracle packs, the project name and the banner are decided separately and are *not* covered by those suggestions. The banner is a proposed identity asset, not a claim of trademark registration or clearance. Full inventory: [docs/licenses-and-provenance.md](docs/licenses-and-provenance.md) and [rights/inventory.json](rights/inventory.json). No MedLattice-derived material is used.
+Licensing (decided by the project owner on 2026-12-30 for the publication of this repository): **Apache-2.0** for application, CLI, dashboard, platform-test, tooling and benchmark-baseline code; **CC BY 4.0** for the synthetic fixtures and the documentation. Oracle packs and reference solutions are protected assets that are not published here. The project name and banner are brand assets — all rights reserved, not covered by the code or data licenses, and no trademark licence is granted or implied. Third-party dependencies keep their own licenses (see `NOTICE`). Full inventory: [docs/licenses-and-provenance.md](docs/licenses-and-provenance.md) and [rights/inventory.json](rights/inventory.json). No MedLattice-derived material is used.
 
 ## Known limitations (short list)
 
