@@ -36,7 +36,7 @@ state of the `main` branch.
   FHIR R4 4.0.1 subset records.
 - 52 sanitized recorded demonstrations covering all four verdicts (24 PASS, 16 CRITICAL_FAIL, 8 FAIL,
   4 INVALID_RUN), plus `evidence/` with the validation summary, per-task validation records and a
-  202-row evidence index.
+  208-row evidence index.
 - Non-executing static task validation (`medcode tasks validate`, `POST /api/v1/tasks/validate`) with
   an execution guard.
 - Docker images and Compose configuration (loopback-only, non-root, read-only rootfs, dropped
